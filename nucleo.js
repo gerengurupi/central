@@ -36,6 +36,21 @@
     });
   }
 
+  /** Em que pé está o edital, pelo último documento publicado. estado: 'aberto' | 'andamento' | 'fim'. */
+  function situacaoEdital(e, agora) {
+    var docs = (e.docs || []).slice().sort(function (a, b) { return String(b.data).localeCompare(String(a.data)); }), u = docs.filter(function (d) { return !/^\s*(anexo|edital)\b/i.test(d.nome); })[0] || null;
+    var fim = e.fora || e.fim || docs.some(function (d) { return /resultado (final|definitivo)|homologação do resultado/i.test(d.nome); }), ate = momento(e.ate, true), de = momento(e.de);
+    if (e.continua && !e.fora) fim = false;
+    if (ate != null && agora <= ate) return de != null && agora < de ? { estado: 'andamento', nome: 'Abre em breve', ultimo: u } : { estado: 'aberto', nome: 'Aberto', ultimo: u };
+    if (fim) return { estado: 'fim', nome: e.fora || e.fim ? 'Encerrado' : 'Com resultado', ultimo: u };
+    return { estado: 'andamento', nome: docs.length ? 'Em andamento' : 'Confira no portal', ultimo: u };
+  }
+  function ordenarEditais(l, agora) {
+    var peso = { aberto: 0, andamento: 1, fim: 2 };
+    function novidade(e) { var u = situacaoEdital(e, agora).ultimo; return String(u && u.data || e.publicado || ''); }
+    return (l || []).slice().sort(function (a, b) { return peso[situacaoEdital(a, agora).estado] - peso[situacaoEdital(b, agora).estado] || novidade(b).localeCompare(novidade(a)); });
+  }
+
   function linkSeguro(u) {
     u = String(u == null ? '' : u).trim();
     if (/^#\/[\w\-\/]*$/.test(u)) return u;
@@ -229,6 +244,6 @@
   }
 
   var N = { LISTAS: LISTAS, UNICOS: UNICOS, igual: igual, clone: clone, porId: porId, diferencas: diferencas, aplicar: aplicar, pode: pode, validar: validar, validarUnico: validarUnico, fotoSegura: fotoSegura, versaoPublica: versaoPublica, nomeDe: nomeDe,
-    normalizar: normalizar, momento: momento, situacao: situacao, avisosVisiveis: avisosVisiveis, linkSeguro: linkSeguro, buscar: buscar, conferir: conferir, itens: itens, serve: serve };
+    normalizar: normalizar, momento: momento, situacao: situacao, avisosVisiveis: avisosVisiveis, linkSeguro: linkSeguro, situacaoEdital: situacaoEdital, ordenarEditais: ordenarEditais, buscar: buscar, conferir: conferir, itens: itens, serve: serve };
   if (typeof module !== 'undefined' && module.exports) module.exports = N; else raiz.Nucleo = N;
 })(this);

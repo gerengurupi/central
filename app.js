@@ -124,6 +124,38 @@
     document.title = p.titulo + ' | Central do Estudante';
   }
 
+  /* ---------- editais (lidos do portal do IFTO por um robô: site/robo) ---------- */
+  var EDITAIS = null, verTodos = false;
+  function dia(t) { return t ? t.slice(8, 10) + '/' + t.slice(5, 7) + (t.slice(0, 4) !== String(new Date().getFullYear()) ? '/' + t.slice(0, 4) : '') : ''; }
+  function cartaoEdital(e) {
+    var s = N.situacaoEdital(e, Date.now()), u = s.ultimo;
+    return h('li', { class: 'edital ' + s.estado }, h('p', { class: 'topo-ed' }, h('b', { text: e.numero ? 'Edital ' + e.numero : 'Edital' }), h('span', { class: 'selo', text: s.nome })),
+      h('h2', { text: e.curto || e.titulo }), e.resumo || e.objeto ? h('p', { text: e.resumo || e.objeto }) : null,
+      h('dl', null, e.quem ? [h('dt', { text: 'Para quem' }), h('dd', { text: e.quem })] : null, e.inscricao || e.periodo ? [h('dt', { text: e.inscricao ? 'Inscrição' : 'Período' }), h('dd', { text: e.inscricao || e.periodo })] : null,
+        u ? [h('dt', { text: 'Novidade' }), h('dd', null, link(u.link, { text: u.nome }), u.data ? ' em ' + dia(u.data) : '')] : null),
+      h('div', { class: 'acoes' }, link(e.link, { class: 'botao', text: 'Abrir no portal' }),
+        e.docs && e.docs.length ? h('details', null, h('summary', { text: 'Documentos (' + e.docs.length + ')' }), h('ul', null, e.docs.map(function (d) { return h('li', null, link(d.link, { text: d.nome }), d.data ? h('small', { text: ' ' + dia(d.data) }) : null); }))) : null));
+  }
+  function editais() {
+    var corpo = h('div', { class: 'editais', 'aria-live': 'polite' }), portal = 'https://portal.ifto.edu.br/gurupi/campus-gurupi/seletivos';
+    document.body.style.setProperty('--c', '#1f6f8b');
+    main.replaceChildren(h('article', { class: 'pagina larga', style: '--c:#1f6f8b' }, h('a', { class: 'volta', href: '#/' }, icone('voltar'), 'Voltar ao início'),
+      h('header', { class: 'tampa' }, figura('megafone'), h('div', null, h('h1', { tabindex: '-1', text: 'Editais do campus' }), h('p', { text: 'O que está valendo, em poucas palavras.' }))), corpo));
+    document.title = 'Editais | Central do Estudante';
+    function mostra() {
+      var l = N.ordenarEditais(EDITAIS.editais, Date.now()), abertos = l.filter(function (e) { return N.situacaoEdital(e, Date.now()).estado !== 'fim'; }), fim = l.filter(function (e) { return abertos.indexOf(e) < 0; });
+      corpo.replaceChildren(
+        abertos.length ? h('ul', { class: 'lista-ed' }, abertos.map(cartaoEdital)) : h('p', { class: 'vazio', text: 'Nenhum edital em andamento agora.' }),
+        fim.length ? h('button', { type: 'button', class: 'chip ver-fim', 'aria-expanded': String(verTodos), text: (verTodos ? 'Esconder' : 'Ver') + ' os encerrados ou com resultado (' + fim.length + ')', onclick: function () { verTodos = !verTodos; mostra(); corpo.querySelector('.ver-fim').focus(); } }) : '',
+        verTodos && fim.length ? h('ul', { class: 'lista-ed' }, fim.map(cartaoEdital)) : '',
+        h('p', { class: 'nota-ed' }, 'Resumos para facilitar a leitura: vale o que está no edital. Lido do ', link(portal, { text: 'portal do IFTO' }), ' em ' + new Date(EDITAIS.conferido).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: 'America/Araguaina' }).replace(',', ' às') + '.'));
+    }
+    if (EDITAIS) { mostra(); return; }
+    corpo.append(h('p', { class: 'vazio', text: 'Carregando os editais...' }));
+    fetch('editais.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) { if (!Array.isArray(d.editais)) throw 0; EDITAIS = d; if (corpo.isConnected) mostra(); })
+      .catch(function () { corpo.replaceChildren(h('p', { class: 'vazio' }, 'Não deu para carregar a lista agora. Veja os editais ', link(portal, { text: 'no portal do IFTO' }), '.')); });
+  }
+
   /* ---------- foto da capa ---------- */
   function foto() {
     var f = C.capa && C.capa.foto, r = document.documentElement;
@@ -170,14 +202,16 @@
       b('casa', 'Início', function () { scrollTo({ top: 0, behavior: 'instant' }); }),
       b('lupa', 'Buscar', function () { document.getElementById('busca').focus({ preventScroll: true }); vai('busca'); }),
       b('grade', 'Serviços', function () { document.querySelector('.chip[data-f=todos]').click(); vai('servicos'); }),
-      b('conversa', 'Secretaria', function () { vai('secretaria'); })));
+      h('button', { type: 'button', 'data-ir': 'editais', onclick: function () { location.hash = '#/editais'; } }, icone('documento'), h('span', { text: 'Editais' })),
+      b('conversa', 'Contato', function () { vai('secretaria'); })));
   }
 
   var primeira = true;
   function desenha() {
     var m = location.hash.match(/^#\/pagina\/([\w-]+)$/);
     var sub = !!m || /^#\/./.test(location.hash); document.body.classList.toggle('interna', sub);
-    if (sub) pagina(m ? m[1] : ''); else inicio();
+    document.querySelectorAll('[data-ir=editais]').forEach(function (e) { if (location.hash === '#/editais') e.setAttribute('aria-current', 'page'); else e.removeAttribute('aria-current'); });
+    if (location.hash === '#/editais') editais(); else if (sub) pagina(m ? m[1] : ''); else inicio();
   }
   function rota() {
     if (location.hash === '#conteudo') return;

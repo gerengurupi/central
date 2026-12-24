@@ -6,7 +6,7 @@ const LIMITE = Date.now() + 1000 * (+process.env.SEGUNDOS || 900);
 
 /* O portal do IFTO às vezes não responde: espera curta e várias tentativas. */
 async function baixar(url, bin) {
-  for (let t = 0; t < 10 && Date.now() < LIMITE; t++) {
+  for (let t = 0; t < (bin ? 2 : 6) && Date.now() < LIMITE; t++) {
     try { const r = await fetch(url, { signal: AbortSignal.timeout(bin ? 25000 : 10000), headers: { 'user-agent': 'Mozilla/5.0 (compatible; leitor-de-editais)' } }); if (r.status === 404) return null; if (r.ok) return bin ? Buffer.from(await r.arrayBuffer()) : await r.text(); } catch (e) {}
     await espera(1500 + t * 1500);
   }
@@ -41,8 +41,12 @@ const D = '(\\d{1,2}[/.]\\d{1,2}(?:[/.]\\d{2,4})?|\\d{1,2}º? de [a-zç]+(?: de 
 /** Período de inscrição, copiado como está no edital; na dúvida, devolve vazio. */
 function periodo(t) {
   t = t.replace(/\s+/g, ' ');
-  const m = new RegExp('(?:período (?:de|para|das) (?:realização das |as )?(?:inscriç|submiss|requerimento)[^.;]{0,90}?|inscriç(?:ões|ão)[^.;]{0,90}?|submiss(?:ões|ão) (?:de|das|dos)[^.;]{0,60}?)' + D + '\\s*(?:a|até|à)\\s*(?:o dia )?' + D, 'i').exec(t);
-  return m && /[/.]|de /.test(m[2]) ? m[1].replace(/\./g, '/') + ' a ' + m[2].replace(/\./g, '/') : '';
+  const antes = ['(?:período (?:de|para|das) (?:realização das |as )?(?:inscriç|submiss|requerimento)[^.;]{0,90}?|inscriç(?:ões|ão)[^.;]{0,90}?|submiss(?:ões|ão) (?:de|das|dos)[^.;]{0,60}?)', 'no período (?:de|entre)\\s+'];
+  for (const a of antes) {
+    const m = new RegExp(a + '(?<![\\d/.])' + D + '\\s*(?:a|até|à)\\s*(?:o dia )?' + D, 'i').exec(t);
+    if (m && /[/.]|de /.test(m[2])) return m[1].replace(/\./g, '/') + ' a ' + m[2].replace(/\./g, '/');
+  }
+  return '';
 }
 /** Frase do edital que diz do que ele trata. */
 function objeto(t) {
@@ -65,12 +69,14 @@ async function edital(x, velho) {
 async function principal(saida, arqResumos) {
   const antes = fs.existsSync(saida) ? JSON.parse(fs.readFileSync(saida, 'utf8')) : { editais: [] }, resumos = arqResumos && fs.existsSync(arqResumos) ? JSON.parse(fs.readFileSync(arqResumos, 'utf8')) : {};
   const lista = itens(await baixar(LISTA)); if (!lista.length) throw new Error('a página veio sem editais: nada foi mudado');
-  const novos = []; let falhas = 0;
-  for (const x of lista) {
-    const velho = antes.editais.find(e => e.link === x.link);
-    try { novos.push(await edital(x, velho)); } catch (err) { falhas++; console.log('falhou:', x.nome.slice(0, 40), err.message); novos.push(velho || Object.assign({ id: x.link.split('/').pop().slice(0, 120), link: x.link, publicado: x.data.slice(0, 10), docs: [], pdf: '' }, titulo(x.nome))); }
+  const novos = lista.map(() => null); let falhas = 0;
+  const velho = x => antes.editais.find(e => e.link === x.link);
+  for (let rodada = 0; rodada < 3 && Date.now() < LIMITE; rodada++) for (let i = 0; i < lista.length; i++) {   // quem falhou volta para o fim da fila
+    if (novos[i]) continue;
+    try { novos[i] = await edital(lista[i], velho(lista[i])); } catch (err) { console.log('rodada', rodada + 1, 'falhou:', lista[i].nome.slice(0, 20)); }
     await espera(500);
   }
+  lista.forEach((x, i) => { if (!novos[i]) { falhas++; novos[i] = velho(x) || Object.assign({ id: x.link.split('/').pop().slice(0, 120), link: x.link, publicado: x.data.slice(0, 10), docs: [], pdf: '' }, titulo(x.nome)); } });
   // o que saiu da lista de abertos fica mais um tempo, como encerrado
   const saiu = antes.editais.filter(e => !novos.some(n => n.link === e.link)).map(e => Object.assign({}, e, { fora: true })).slice(0, 8);
   const editais = novos.map(e => Object.assign({}, e, { fora: undefined })).concat(saiu).map(e => { const r = resumos[e.numero]; e = Object.assign({}, e); delete e.resumo; if (r) Object.assign(e, r); return e; });
@@ -78,4 +84,4 @@ async function principal(saida, arqResumos) {
   console.log(`${lista.length} editais na página, ${falhas} com falha, ${editais.length} gravados`);
 }
 module.exports = { itens, titulo, periodo, objeto };
-if (require.main === module) principal(process.argv[2], process.argv[3]).then(() => process.exit(0), e => { console.log('ERRO', e.message); process.exit(1); });
+if (require.main === module) principal(process.argv[2], process.argv[3]).then(() => process.exit(0), e => { console.log('ERRO', e.message); process.exit(/sem resposta/.test(e.message) ? 0 : 1); });
