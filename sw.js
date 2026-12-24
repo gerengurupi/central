@@ -1,5 +1,5 @@
 // Internet primeiro (o conteúdo muda); sem internet ou se demorar mais de 4 s, a última cópia.
-const CACHE = 'central-v9', BASE = ['./', 'index.html', 'estilo.css', 'nucleo.js', 'conteudo.js', 'config.js', 'comum.js', 'app.js', 'figtree.woff2', 'icone.svg', 'cena.svg', 'icone-192.png', 'manifest.webmanifest'];
+const CACHE = 'central-v10', BASE = ['./', 'index.html', 'estilo.css', 'nucleo.js', 'conteudo.js', 'config.js', 'comum.js', 'app.js', 'figtree.woff2', 'icone.svg', 'cena.svg', 'icone-192.png', 'manifest.webmanifest'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(BASE)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(l => Promise.all(l.filter(k => k.startsWith('central-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
