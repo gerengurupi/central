@@ -18,11 +18,11 @@ var CORES = a('mailto:cores.gurupi@ifto.edu.br', 'cores.gurupi@ifto.edu.br');
 var C = {
   versao: 1,
   atalhos: {
-    estudante: ['suap', 'horario', 'calendario', 'requerimentos', 'faltas', 'classroom', 'moodle', 'auxilios', 'acervo'],
-    servidor: ['suap', 'sei-servidor', 'horario', 'calendario', 'reposicao', 'monitoria', 'montar-provas', 'corretor', 'ramais']
+    estudante: ['suap', 'horario', 'calendario', 'requerimentos', 'faltas', 'classroom', 'moodle', 'auxilios', 'acervo', 'certidoes', 'uds', 'monitoria'],
+    servidor: ['suap', 'sei-servidor', 'horario', 'calendario', 'reposicao', 'monitoria', 'montar-provas', 'corretor', 'ramais', 'quem', 'acervo', 'moodle']
   },
   avisos: [
-    { id: 'ud-2027', titulo: 'Escolha da Unidade Diversificada', texto: 'Conheça as unidades antes de escolher. Você entra com a matrícula e a data de nascimento.', inicio: '2027-02-03', fim: '2027-02-07', link: 'https://gerengurupi.github.io/unidades-diversificadas/', acao: 'Ver as unidades' },
+    { id: 'ud-2027', titulo: 'Escolha da Unidade Diversificada', texto: 'Conheça as unidades antes de escolher.', inicio: '2027-02-03', fim: '2027-02-07', link: 'https://gerengurupi.github.io/unidades-diversificadas/', acao: 'Ver as unidades' },
     { id: 'tcc-formalizacao', titulo: 'Registro de início de TCC', texto: 'Edital 48/2026, para os cursos de graduação.', inicio: '2026-12-11', fim: '2027-02-19T18:00', link: 'https://gerengurupi.github.io/inscricao-tcc/', acao: 'Fazer o registro' },
     { id: 'tcc-defesa', titulo: 'Inscrição para defesa de TCC', texto: 'Segunda etapa do Edital 48/2026.', inicio: '2027-04-23', fim: '2027-04-29T18:00', mostrarDesde: '2027-03-20', link: 'https://gerengurupi.github.io/inscricao-tcc/', acao: 'Fazer a inscrição' }
   ],
@@ -34,28 +34,28 @@ var C = {
     { id: 'campus', nome: 'O campus', resumo: 'Pessoas, contatos, cursos e ingresso.' }
   ],
   servicos: [
-    { id: 'suap', setor: 'aulas', nome: 'SUAP', curto: 'SUAP', desc: 'Notas, faltas, boletim e editais de auxílio', link: 'https://suap.ifto.edu.br/', palavras: 'boletim notas frequência diário sistema acadêmico login senha', icone: 'boletim' },
+    { id: 'suap', setor: 'aulas', nome: 'SUAP', curto: 'SUAP', desc: 'Notas, faltas, boletim e auxílios', link: 'https://suap.ifto.edu.br/', palavras: 'boletim notas frequência diário sistema acadêmico login senha', icone: 'boletim' },
     { id: 'horario', setor: 'aulas', nome: 'Horário de aulas', curto: 'Horário', desc: 'Por turma, professor ou sala', link: 'https://ge-iftogurupi.edupage.org/timetable/', palavras: 'grade aula edupage sala turma', icone: 'relogio' },
-    { id: 'calendario', setor: 'aulas', nome: 'Calendário acadêmico', curto: 'Calendário', desc: 'Início das aulas, provas, recessos e feriados', link: P + 'centrais-de-conteudos/documentos/calendarios-academicos', palavras: 'férias feriado recesso datas semestre bimestre', icone: 'calendario' },
-    { id: 'classroom', setor: 'aulas', nome: 'Google Classroom', curto: 'Classroom', desc: 'Sala de aula virtual, com a conta do IFTO', link: 'https://classroom.google.com/', palavras: 'sala de aula atividade tarefa google', icone: 'sala' },
+    { id: 'calendario', setor: 'aulas', nome: 'Calendário acadêmico', curto: 'Calendário', desc: 'Aulas, provas, recessos e feriados', link: P + 'centrais-de-conteudos/documentos/calendarios-academicos', palavras: 'férias feriado recesso datas semestre bimestre', icone: 'calendario' },
+    { id: 'classroom', setor: 'aulas', nome: 'Google Classroom', curto: 'Classroom', desc: 'Sala virtual, com a conta do IFTO', link: 'https://classroom.google.com/', palavras: 'sala de aula atividade tarefa google', icone: 'sala' },
     { id: 'moodle', setor: 'aulas', nome: 'Moodle', curto: 'Moodle', desc: 'Ambiente virtual de aprendizagem', link: 'https://moodle.ifto.edu.br/moodle/', palavras: 'ead ava curso online', icone: 'tela' },
 
-    { id: 'requerimentos', setor: 'secretaria', nome: 'Todos os requerimentos', curto: 'Pedidos', desc: 'A lista completa de formulários da CORES', link: '#/pagina/requerimentos', palavras: 'requerimento solicitação formulário secretaria cores pedido aproveitamento proficiência dispensa colação de grau', icone: 'pedido' },
-    { id: 'faltas', setor: 'secretaria', nome: 'Justificar falta ou enviar atestado', curto: 'Faltas', desc: 'Veja o formulário certo para o seu curso', link: '#/pagina/faltas', palavras: 'atestado médico ausência doença segunda chamada abono domiciliar justificativa prova perdida', icone: 'atestado' },
-    { id: 'certidoes', setor: 'secretaria', nome: 'Certidão, declaração e histórico', desc: 'Peça documentos da sua vida escolar', link: FORM.certidoes, palavras: 'histórico escolar declaração de matrícula vínculo comprovante documento', icone: 'historico' },
+    { id: 'requerimentos', setor: 'secretaria', nome: 'Todos os requerimentos', curto: 'Pedidos', desc: 'Todos os formulários da CORES', link: '#/pagina/requerimentos', palavras: 'requerimento solicitação formulário secretaria cores pedido aproveitamento proficiência dispensa colação de grau', icone: 'pedido' },
+    { id: 'faltas', setor: 'secretaria', nome: 'Justificar falta ou enviar atestado', curto: 'Faltas', desc: 'O formulário certo para o seu curso', link: '#/pagina/faltas', palavras: 'atestado médico ausência doença segunda chamada abono domiciliar justificativa prova perdida', icone: 'atestado' },
+    { id: 'certidoes', setor: 'secretaria', nome: 'Certidão, declaração e histórico', curto: 'Documentos', desc: 'Peça documentos da sua vida escolar', link: FORM.certidoes, palavras: 'histórico escolar declaração de matrícula vínculo comprovante documento', icone: 'historico' },
     { id: 'trancamento', setor: 'secretaria', nome: 'Trancar, renovar ou retomar a matrícula', desc: 'Trancamento, renovação e retorno', link: FORM.trancamento, palavras: 'trancar destrancar reabrir matrícula voltar', icone: 'trancar' },
     { id: 'diploma', setor: 'secretaria', nome: 'Diploma ou certificado', desc: 'Para quem já concluiu o curso', link: FORM.diploma, palavras: 'formado conclusão certificado segunda via', icone: 'diploma' },
     { id: 'documento', setor: 'secretaria', nome: 'Entregar documento pendente', desc: 'Complete a sua matrícula', link: FORM.documento, palavras: 'pendência enviar documentação', icone: 'envelope' },
-    { id: 'pedido', setor: 'secretaria', nome: 'Outro pedido', desc: 'Para o que não está na lista, como ementas', link: FORM.pedido, palavras: 'genérico ementa ementas plano de ensino programa disciplina', icone: 'balao' },
+    { id: 'pedido', setor: 'secretaria', nome: 'Outro pedido', desc: 'O que não está na lista, como ementas', link: FORM.pedido, palavras: 'genérico ementa ementas plano de ensino programa disciplina', icone: 'balao' },
     { id: 'aproveitamento', setor: 'secretaria', nome: 'Aproveitamento e proficiência', desc: 'Formulário fechado no momento', link: '#/pagina/requerimentos', palavras: 'aproveitamento de estudos exame de proficiência dispensa disciplina equivalência', icone: 'documento', oculto: true },
     { id: 'matriculas', setor: 'secretaria', nome: 'Matrícula de novos alunos', desc: 'Documentos e atendimento', link: '#/pagina/matriculas', palavras: 'calouro ingressante aprovado matricular documentos necessários', icone: 'matricula' },
     { id: 'sei', setor: 'secretaria', nome: 'Acompanhar processo no SEI', desc: 'Acesso de usuário externo', link: '#/pagina/sei', palavras: 'processo administrativo sei externo cadastro', icone: 'pasta', publico: 'estudante' },
 
-    { id: 'auxilios', setor: 'apoio', nome: 'Auxílios estudantis (COLAE)', curto: 'Auxílios', desc: 'Quem pode receber, IVS e como se inscrever', link: '#/pagina/colae', palavras: 'bolsa auxílio pnaes ivs assistência estudantil colae transporte alimentação moradia socioeconômica vulnerabilidade', icone: 'dinheiro' },
-    { id: 'pbp', setor: 'apoio', nome: 'Bolsa Permanência (PBP)', desc: 'Para estudantes indígenas e quilombolas', link: '#/pagina/pbp', palavras: 'indígena quilombola sisbp bolsa permanência', icone: 'indigena' },
-    { id: 'napne', setor: 'apoio', nome: 'NAPNE', desc: 'Apoio a pessoas com necessidades específicas', link: '#/pagina/napne', palavras: 'inclusão deficiência autismo tdah acessibilidade adaptação laudo', icone: 'quebracabeca' },
+    { id: 'auxilios', setor: 'apoio', nome: 'Auxílios estudantis (COLAE)', curto: 'Auxílios', desc: 'Quem pode receber e como pedir', link: '#/pagina/colae', palavras: 'bolsa auxílio pnaes ivs assistência estudantil colae transporte alimentação moradia socioeconômica vulnerabilidade', icone: 'dinheiro' },
+    { id: 'pbp', setor: 'apoio', nome: 'Bolsa Permanência (PBP)', desc: 'Estudantes indígenas e quilombolas', link: '#/pagina/pbp', palavras: 'indígena quilombola sisbp bolsa permanência', icone: 'indigena' },
+    { id: 'napne', setor: 'apoio', nome: 'NAPNE', desc: 'Apoio a necessidades específicas', link: '#/pagina/napne', palavras: 'inclusão deficiência autismo tdah acessibilidade adaptação laudo', icone: 'quebracabeca' },
     { id: 'nuca', setor: 'apoio', nome: 'Combate ao assédio (NUCA)', desc: 'Orientação, acolhimento e denúncia', link: 'https://www.ifto.edu.br/gurupi/assuntos/nuca', palavras: 'assédio denúncia denunciar violência moral sexual ajuda', icone: 'escudo' },
-    { id: 'guia-assedio', setor: 'apoio', nome: 'Guia Lilás', desc: 'Prevenção ao assédio e à discriminação (CGU, PDF)', link: D + '1o4IDtp6tsI72Z3QMFEStF9zXH5L2-osQ/view', palavras: 'assédio discriminação cgu lilás cartilha guia', icone: 'lilas' },
+    { id: 'guia-assedio', setor: 'apoio', nome: 'Guia Lilás', desc: 'Prevenção ao assédio (CGU, PDF)', link: D + '1o4IDtp6tsI72Z3QMFEStF9zXH5L2-osQ/view', palavras: 'assédio discriminação cgu lilás cartilha guia', icone: 'lilas' },
     { id: 'cartilha', setor: 'apoio', nome: 'Cartilha Fique Bem!', desc: 'Cuidados com a saúde mental (PDF)', link: 'https://www.ifto.edu.br/centrais-de-conteudos/cartilhas/cartilha-cuidados-psicologicos.pdf/@@download/file/cartilha-cuidados-psicologicos.pdf', palavras: 'psicólogo psicológico ansiedade saúde mental depressão', icone: 'coracao' },
     { id: 'coape', setor: 'apoio', nome: 'Assuntos estudantis (COAPE)', desc: 'Página do setor no portal do IFTO', link: P + 'campus-gurupi/assuntos-estudantis', palavras: 'coape pedagógico atendimento estudante', icone: 'maos' },
 
@@ -63,7 +63,7 @@ var C = {
     { id: 'biblioteca-contato', setor: 'biblioteca', nome: 'Falar com a biblioteca', desc: 'biblioteca.gurupi@ifto.edu.br', link: 'mailto:biblioteca.gurupi@ifto.edu.br', palavras: 'biblioteca e-mail contato multa devolução', icone: 'carta' },
 
     { id: 'ramais', setor: 'campus', nome: 'Telefones e ramais', curto: 'Ramais', desc: 'Contato de cada setor', link: P + 'acesso-a-informacao-gurupi/institucional/lista-de-ramais', palavras: 'ramal telefone whatsapp contato setor', icone: 'telefone' },
-    { id: 'quem', setor: 'campus', nome: 'Quem é quem', desc: 'Quem responde por cada setor', link: P + 'acesso-a-informacao-gurupi/institucional/quem-e-quem', palavras: 'diretor coordenador gerente equipe servidores', icone: 'cracha' },
+    { id: 'quem', setor: 'campus', nome: 'Quem é quem', curto: 'Quem é quem', desc: 'Quem responde por cada setor', link: P + 'acesso-a-informacao-gurupi/institucional/quem-e-quem', palavras: 'diretor coordenador gerente equipe servidores', icone: 'cracha' },
     { id: 'direitos', setor: 'campus', nome: 'Direitos, deveres e proibições', desc: 'As regras de convivência do campus', link: '#/pagina/direitos', palavras: 'regras regulamento uniforme advertência suspensão disciplinar bullying', icone: 'balanca' },
     { id: 'cursos', setor: 'campus', nome: 'Catálogo de cursos', desc: 'Conheça os cursos do Campus Gurupi', link: 'https://sites.google.com/ifto.edu.br/catalogo', palavras: 'curso técnico graduação superior ppc', icone: 'cursos' },
     { id: 'vestibular', setor: 'campus', nome: 'Vestibular e seleções', desc: 'Portal de ingresso do IFTO', link: 'https://seja.ifto.edu.br/', palavras: 'vestibular processo seletivo inscrição prova ingresso', icone: 'alvo' },
@@ -72,14 +72,14 @@ var C = {
     { id: 'sei-servidor', setor: 'campus', nome: 'SEI', curto: 'SEI', desc: 'Entrada de servidores', link: 'https://sei.ifto.edu.br/sei/', palavras: 'processo despacho ofício portaria', icone: 'pasta', publico: 'servidor' }
   ],
   sites: [
-    { id: 'monitoria', nome: 'Monitoria e atendimento', curto: 'Monitoria', desc: 'Dias, salas e horários para tirar dúvidas', link: 'https://gerengurupi.github.io/monitoria-atendimento/', palavras: 'monitor dúvida plantão reforço atendimento professor', icone: 'pessoas' },
-    { id: 'uds', nome: 'Unidades Diversificadas', desc: 'Conheça as unidades e escolha a sua', link: 'https://gerengurupi.github.io/unidades-diversificadas/', palavras: 'ud uds unidade diversificada escolher eletiva', icone: 'blocos', publico: 'estudante' },
-    { id: 'tcc', nome: 'Defesa de TCC', desc: 'Registro de início, inscrição e resultado', link: 'https://gerengurupi.github.io/inscricao-tcc/', palavras: 'tcc trabalho de conclusão defesa banca monografia orientador', icone: 'caneta' },
-    { id: 'ponte', nome: 'Ponte', desc: 'Aulas adaptadas, passo a passo e com voz', link: 'https://ageuphysfox.github.io/ponte/', palavras: 'napne potência matemática adaptada estudar acessível', icone: 'incluir' },
+    { id: 'monitoria', nome: 'Monitoria e atendimento', curto: 'Monitoria', desc: 'Dias, salas e horários', link: 'https://gerengurupi.github.io/monitoria-atendimento/', palavras: 'monitor dúvida plantão reforço atendimento professor', icone: 'pessoas' },
+    { id: 'uds', nome: 'Unidades Diversificadas', curto: 'Unidades', desc: 'Conheça as unidades e escolha a sua', link: 'https://gerengurupi.github.io/unidades-diversificadas/', palavras: 'ud uds unidade diversificada escolher eletiva', icone: 'blocos', publico: 'estudante' },
+    { id: 'tcc', nome: 'Defesa de TCC', desc: 'Registro, inscrição e resultado', link: 'https://gerengurupi.github.io/inscricao-tcc/', palavras: 'tcc trabalho de conclusão defesa banca monografia orientador', icone: 'caneta' },
+    { id: 'ponte', nome: 'Ponte', desc: 'Aulas adaptadas, com voz', link: 'https://ageuphysfox.github.io/ponte/', palavras: 'napne potência matemática adaptada estudar acessível', icone: 'incluir' },
     { id: 'luz', nome: 'Luz do Cerrado', desc: 'Quiz criado para a FECITEG 2026', link: 'https://ageuphysfox.github.io/luz-do-cerrado/', palavras: 'quiz jogo cerrado feira de ciências feciteg', icone: 'sol', publico: 'estudante' },
-    { id: 'montar-provas', nome: 'Montar Provas', curto: 'Provas', desc: 'Banco de questões e provas prontas para imprimir', link: 'https://ageuphysfox.github.io/montar-provas/', palavras: 'prova questão questões avaliação professor', icone: 'pedido', publico: 'servidor' },
-    { id: 'corretor', nome: 'Corretor de provas', curto: 'Corretor', desc: 'Corrija o cartão-resposta com a câmera', link: 'https://ageuphysfox.github.io/corretor-de-provas/', palavras: 'corrigir gabarito cartão resposta câmera', icone: 'camera', publico: 'servidor' },
-    { id: 'reposicao', nome: 'Reposição de aulas', curto: 'Reposição', desc: 'Registre falta, reposição, antecipação ou permuta', link: 'https://gerengurupi.github.io/reposicao-aulas/', palavras: 'repor permuta antecipação troca de aula', icone: 'trocar', publico: 'servidor' }
+    { id: 'montar-provas', nome: 'Montar Provas', curto: 'Provas', desc: 'Banco de questões e provas prontas', link: 'https://ageuphysfox.github.io/montar-provas/', palavras: 'prova questão questões avaliação professor', icone: 'pedido', publico: 'servidor' },
+    { id: 'corretor', nome: 'Corretor de provas', curto: 'Corretor', desc: 'Corrige o cartão-resposta na câmera', link: 'https://ageuphysfox.github.io/corretor-de-provas/', palavras: 'corrigir gabarito cartão resposta câmera', icone: 'camera', publico: 'servidor' },
+    { id: 'reposicao', nome: 'Reposição de aulas', curto: 'Reposição', desc: 'Falta, antecipação ou permuta', link: 'https://gerengurupi.github.io/reposicao-aulas/', palavras: 'repor permuta antecipação troca de aula', icone: 'trocar', publico: 'servidor' }
   ],
   paginas: [
     { id: 'requerimentos', titulo: 'Requerimentos', icone: 'pedido', resumo: 'Os formulários da CORES, a Coordenação de Registros Escolares.', contato: 'cores', html:

@@ -207,7 +207,7 @@
   function telaAtalhos() {
     var ops = obra.servicos.concat(obra.sites).filter(function (s) { return !s.oculto; }).map(function (s) { return [s.id, s.nome]; }).sort(function (a, b) { return a[1].localeCompare(b[1], 'pt-BR'); });
     var q = {}, f = ['estudante', 'servidor'].map(function (p) { q[p] = obra.atalhos[p].map(function (id) { return escolha(id, ops); }); return h('div', { class: 'campo2' }, h('h3', { class: 'grupo', text: p === 'estudante' ? 'Sou estudante' : 'Sou servidor' }), q[p].map(function (s, i) { return campo('Cartão ' + (i + 1), s); })); });
-    return [dica('São os 9 cartões de "Mais usados", os primeiros que a pessoa vê.'), formulario([h('div', { class: 'duas' }, f)], 'Guardar atalhos', function () { var v = {}; Object.keys(q).forEach(function (p) { v[p] = q[p].map(function (s) { return s.value; }); }); exigir(N.validarUnico('atalhos', v)); obra.atalhos = v; painel(); })];
+    return [dica('São os 12 cartões de "Mais usados", os primeiros que a pessoa vê.'), formulario([h('div', { class: 'duas' }, f)], 'Guardar atalhos', function () { var v = {}; Object.keys(q).forEach(function (p) { v[p] = q[p].map(function (s) { return s.value; }); }); exigir(N.validarUnico('atalhos', v)); obra.atalhos = v; painel(); })];
   }
   function telaContatos() {
     var ks = Object.keys(obra.contatos).filter(function (k) { return N.porId([{ id: k }], k) && (!base.contatos[k] || posso('contatos', k)); });

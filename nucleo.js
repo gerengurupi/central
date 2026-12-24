@@ -99,7 +99,7 @@
     });
     ['estudante', 'servidor'].forEach(function (q) {
       var l = (c.atalhos || {})[q] || [];
-      if (l.length !== 9) p.push('Os atalhos de ' + q + ' precisam ser 9 (há ' + l.length + ').');
+      if (l.length !== 12) p.push('Os atalhos de ' + q + ' precisam ser 12 (há ' + l.length + ').');
       l.forEach(function (id) { if (!itens(c).some(function (s) { return s.id === id && !s.oculto; })) p.push('Atalho de ' + q + ' inexistente ou oculto: ' + id + '.'); });
     });
     (c.avisos || []).forEach(function (a) { if (a.inicio && a.fim && momento(a.inicio) > momento(a.fim, true)) p.push('O aviso "' + a.titulo + '" termina antes de começar.'); });
@@ -208,7 +208,7 @@
     return e;
   }
   function validarUnico(col, v) {
-    if (col === 'atalhos') return v && ['estudante', 'servidor'].every(function (q) { return Array.isArray(v[q]) && v[q].length === 9 && v[q].every(function (id, i) { return typeof id === 'string' && v[q].indexOf(id) === i; }); }) ? [] : ['Escolha 9 atalhos diferentes para cada público.'];
+    if (col === 'atalhos') return v && ['estudante', 'servidor'].every(function (q) { return Array.isArray(v[q]) && v[q].length === 12 && v[q].every(function (id, i) { return typeof id === 'string' && v[q].indexOf(id) === i; }); }) ? [] : ['Escolha 9 atalhos diferentes para cada público.'];
     if (col === 'capa') return !v || !v.foto || (typeof v.foto === 'string' && (/^[a-f0-9]{16}$/.test(v.foto) || (fotoSegura(v.foto) && v.foto.length < 420000))) ? [] : ['A foto não é válida ou é grande demais.'];
     if (col === 'endereco') return typeof v === 'string' && v.trim() && v.length < 200 ? [] : ['Preencha o endereço.'];
     if (col === 'mapa') return linkSeguro(v) ? [] : ['O link do mapa não é válido.'];
