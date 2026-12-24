@@ -106,6 +106,129 @@
     return p;
   }
 
-  var N = { normalizar: normalizar, momento: momento, situacao: situacao, avisosVisiveis: avisosVisiveis, linkSeguro: linkSeguro, buscar: buscar, conferir: conferir, itens: itens, serve: serve };
+  /* ---------- edição: diferenças, permissões e validação (site do gestor e servidor usam as mesmas) ---------- */
+  var LISTAS = ['avisos', 'servicos', 'sites', 'paginas'], UNICOS = ['atalhos', 'capa', 'endereco', 'mapa', 'redes'];
+  function canonico(v) {
+    if (Array.isArray(v)) return '[' + v.map(canonico).join(',') + ']';
+    if (v && typeof v === 'object') return '{' + Object.keys(v).sort().filter(function (k) { return v[k] !== undefined && v[k] !== '' && v[k] !== false && v[k] !== null; }).map(function (k) { return JSON.stringify(k) + ':' + canonico(v[k]); }).join(',') + '}';
+    return JSON.stringify(v === undefined ? null : v);
+  }
+  function igual(a, b) { return canonico(a) === canonico(b); }
+  function clone(v) { return v === undefined ? undefined : JSON.parse(JSON.stringify(v)); }
+  function porId(l, id) { for (var i = 0; i < (l || []).length; i++) if (l[i].id === id) return l[i]; return null; }
+  function dono(o, k) { return Object.prototype.hasOwnProperty.call(o || {}, k) ? o[k] : null; }
+
+  /** O que mudou de `a` para `b`: [{col, id, antes, depois}] e, se a ordem mudou, [{col, ordem:[ids]}]. */
+  function diferencas(a, b) {
+    var r = [];
+    LISTAS.forEach(function (col) {
+      var x = a[col] || [], y = b[col] || [];
+      y.forEach(function (i) { var antes = porId(x, i.id); if (!antes || !igual(antes, i)) r.push({ col: col, id: i.id, antes: clone(antes), depois: clone(i) }); });
+      x.forEach(function (i) { if (!porId(y, i.id)) r.push({ col: col, id: i.id, antes: clone(i), depois: null }); });
+      var ox = x.map(function (i) { return i.id; }).filter(function (id) { return porId(y, id); }), oy = y.map(function (i) { return i.id; });
+      var novos = oy.filter(function (id) { return !porId(x, id); });
+      if (ox.concat(novos).join() !== oy.join()) r.push({ col: col, ordem: oy });
+    });
+    Object.keys(b.contatos || {}).forEach(function (k) { var antes = dono(a.contatos, k); if (!igual(antes, b.contatos[k])) r.push({ col: 'contatos', id: k, antes: clone(antes), depois: clone(b.contatos[k]) }); });
+    UNICOS.forEach(function (k) { if (!igual(a[k], b[k])) r.push({ col: k, antes: a[k] === undefined ? null : clone(a[k]), depois: b[k] === undefined ? null : clone(b[k]) }); });
+    return r;
+  }
+
+  function atual(c, m) { return LISTAS.indexOf(m.col) >= 0 ? porId(c[m.col], m.id) : m.col === 'contatos' ? dono(c.contatos, m.id) : c[m.col] === undefined ? null : c[m.col]; }
+
+  /** Aplica as mudanças numa cópia. Se outra pessoa mexeu no mesmo item antes, ele entra em `conflitos` e fica como está. */
+  function aplicar(conteudo, mudancas) {
+    var c = clone(conteudo), conflitos = [];
+    mudancas.forEach(function (m) {
+      if (m.ordem) {
+        var pos = {}; m.ordem.forEach(function (id, i) { pos['$' + id] = i; });
+        c[m.col] = (c[m.col] || []).map(function (x, i) { return [('$' + x.id) in pos ? pos['$' + x.id] : 1e6 + i, x]; }).sort(function (a, b) { return a[0] - b[0]; }).map(function (p) { return p[1]; });
+        return;
+      }
+      var agora = atual(c, m);
+      if (igual(agora, m.depois)) return;
+      if (!igual(agora, m.antes)) { conflitos.push(m); return; }
+      if (LISTAS.indexOf(m.col) >= 0) {
+        c[m.col] = c[m.col] || [];
+        if (!agora) c[m.col].push(clone(m.depois));
+        else if (!m.depois) c[m.col] = c[m.col].filter(function (x) { return x.id !== m.id; });
+        else c[m.col] = c[m.col].map(function (x) { return x.id === m.id ? clone(m.depois) : x; });
+      } else if (m.col === 'contatos') c.contatos[m.id] = clone(m.depois);
+      else c[m.col] = clone(m.depois);
+    });
+    return { conteudo: c, conflitos: conflitos };
+  }
+
+  /** conta: {login, geral, setores:[...], paginas:[...]}. Quem não é geral mexe só nos próprios serviços, páginas, contatos e avisos. */
+  function pode(conta, c, m) {
+    if (conta.geral) return true;
+    if (m.ordem) return false;
+    var x = atual(c, m), y = m.depois, setores = conta.setores || [], paginas = conta.paginas || [];
+    if (m.col === 'avisos') return !x || x.dono === conta.login;
+    if (m.col === 'servicos') return (!x || setores.indexOf(x.setor) >= 0) && (!y || setores.indexOf(y.setor) >= 0);
+    if (m.col === 'paginas') return !!x && !!y && paginas.indexOf(m.id) >= 0 && (x.contato || '') === (y.contato || '');
+    if (m.col === 'contatos') return !!x && !!y && paginas.some(function (id) { var p = porId(c.paginas, id); return p && p.contato === m.id; });
+    return false;
+  }
+
+  /** Erros que impedem publicar um item, em linguagem de gente. */
+  function validar(col, x, c) {
+    var e = [];
+    function texto(k, nome, max, obrigatorio) {
+      var v = x[k];
+      if (v != null && typeof v !== 'string') e.push(nome + ' inválido.');
+      else if (obrigatorio && !String(v || '').trim()) e.push('Preencha: ' + nome + '.');
+      else if (String(v || '').length > max) e.push(nome + ' passou de ' + max + ' caracteres.');
+    }
+    if (!x || typeof x !== 'object') return ['Item inválido.'];
+    if (LISTAS.indexOf(col) >= 0) {
+      if (!/^[a-z0-9][a-z0-9-]{0,59}$/.test(x.id || '')) e.push('Código do item inválido.');
+      if (x.publico && ['todos', 'estudante', 'servidor'].indexOf(x.publico) < 0) e.push('Público inválido.');
+    }
+    if (col === 'avisos') {
+      texto('titulo', 'Título', 90, true); texto('texto', 'Texto', 400); texto('acao', 'Texto do botão', 40); texto('link', 'Link', 1000);
+      if (x.link && !linkSeguro(x.link)) e.push('O link do aviso não é válido.');
+      [['inicio', 'Data de início'], ['fim', 'Data de fim'], ['mostrarDesde', 'Mostrar a partir de']].forEach(function (k) { if (x[k[0]] && (!/^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2})?$/.test(x[k[0]]) || momento(x[k[0]]) == null)) e.push(k[1] + ' inválida.'); });
+      if (x.inicio && x.fim && momento(x.inicio) > momento(x.fim, true)) e.push('O aviso termina antes de começar.');
+    }
+    if (col === 'servicos' || col === 'sites') {
+      texto('nome', 'Nome', 80, true); texto('curto', 'Nome curto', 14); texto('desc', 'Descrição', 160); texto('palavras', 'Palavras da busca', 600); texto('link', 'Link', 1000, true);
+      if (x.link && !linkSeguro(x.link)) e.push('O link não é válido.');
+      if (col === 'servicos' && c && !porId(c.setores, x.setor)) e.push('Escolha o assunto.');
+    }
+    if (col === 'paginas') {
+      texto('titulo', 'Título', 90, true); texto('resumo', 'Resumo', 240); texto('palavras', 'Palavras da busca', 600); texto('html', 'Texto', 60000);
+      if (/<\s*(script|style|iframe|object|embed|svg|form|link|meta)\b|<[^>]*\son\w+\s*=|javascript:/i.test(x.html || '')) e.push('O texto tem código que não é permitido.');
+    }
+    if (col === 'contatos') {
+      texto('nome', 'Sigla', 40, true); texto('completo', 'Nome completo', 120); texto('email', 'E-mail', 120); texto('telefone', 'Telefone', 30); texto('whatsapp', 'WhatsApp', 20);
+      if (x.email && !/^[^\s@<>"]+@[^\s@<>"]+\.[a-z]+$/i.test(x.email)) e.push('E-mail inválido.');
+      if (x.whatsapp && !/^\d{10,14}$/.test(x.whatsapp)) e.push('WhatsApp: só números, com 55 e o DDD.');
+    }
+    return e;
+  }
+  function validarUnico(col, v) {
+    if (col === 'atalhos') return v && ['estudante', 'servidor'].every(function (q) { return Array.isArray(v[q]) && v[q].length === 9 && v[q].every(function (id, i) { return typeof id === 'string' && v[q].indexOf(id) === i; }); }) ? [] : ['Escolha 9 atalhos diferentes para cada público.'];
+    if (col === 'capa') return !v || !v.foto || (typeof v.foto === 'string' && (/^[a-f0-9]{16}$/.test(v.foto) || (fotoSegura(v.foto) && v.foto.length < 420000))) ? [] : ['A foto não é válida ou é grande demais.'];
+    if (col === 'endereco') return typeof v === 'string' && v.trim() && v.length < 200 ? [] : ['Preencha o endereço.'];
+    if (col === 'mapa') return linkSeguro(v) ? [] : ['O link do mapa não é válido.'];
+    if (col === 'redes') return Array.isArray(v) && v.length < 10 && v.every(function (r) { return Array.isArray(r) && typeof r[0] === 'string' && r[0].trim() && r[0].length < 40 && linkSeguro(r[1]); }) ? [] : ['Confira os nomes e links das redes sociais.'];
+    return ['Item desconhecido.'];
+  }
+  function fotoSegura(v) { return /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/]+=*$/.test(String(v || '')); }
+
+  /** O que o visitante recebe: sem itens ocultos e sem o nome de quem criou o aviso. */
+  function versaoPublica(c) {
+    var r = clone(c);
+    LISTAS.forEach(function (col) { r[col] = (r[col] || []).filter(function (x) { return !x.oculto; }).map(function (x) { delete x.dono; return x; }); });
+    return r;
+  }
+  function nomeDe(m) {
+    var x = m.depois || m.antes || {};
+    return m.ordem ? 'ordem de ' + { avisos: 'avisos', servicos: 'serviços', sites: 'sites', paginas: 'páginas' }[m.col] : m.id ? '"' + (x.titulo || x.nome || m.id) + '"' : { atalhos: 'atalhos', capa: 'foto da capa', endereco: 'endereço', mapa: 'mapa', redes: 'redes sociais' }[m.col];
+  }
+
+  var N = { LISTAS: LISTAS, UNICOS: UNICOS, igual: igual, clone: clone, porId: porId, diferencas: diferencas, aplicar: aplicar, pode: pode, validar: validar, validarUnico: validarUnico, fotoSegura: fotoSegura, versaoPublica: versaoPublica, nomeDe: nomeDe,
+    normalizar: normalizar, momento: momento, situacao: situacao, avisosVisiveis: avisosVisiveis, linkSeguro: linkSeguro, buscar: buscar, conferir: conferir, itens: itens, serve: serve };
   if (typeof module !== 'undefined' && module.exports) module.exports = N; else raiz.Nucleo = N;
 })(this);

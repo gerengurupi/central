@@ -1,0 +1,45 @@
+/* Área do gestor (usa as cores e a letra de estilo.css) */
+.g main > * { width: min(1160px, 100% - 32px); }
+.barra { position: sticky; top: 0; z-index: 4; background: var(--fundo); display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; padding: 14px 0; border-bottom: 2px solid var(--tinta); }
+.barra h1 { font-size: 21px; font-weight: 700; margin-right: auto; } .barra small { display: block; font-size: 14px; font-weight: 400; color: var(--suave); margin-top: 3px; }
+.b { min-height: 44px; padding: 8px 16px; border-radius: 10px; border: 2px solid var(--linha); background: var(--papel); font-weight: 500; }
+.b:hover { border-color: var(--folha); } .b.forte { background: var(--quadro); border-color: var(--quadro); color: #fff; font-weight: 600; } .b.forte:hover { background: var(--mata); }
+.b.perigo { color: #fff; background: var(--cereja); border-color: var(--cereja); } .b:disabled { opacity: .5; cursor: default; }
+.b.so { padding: 8px; width: 44px; display: inline-grid; place-items: center; border-color: transparent; background: none; } .b.so:hover { background: var(--linha); }
+.painel { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 36px; padding: 26px 0 80px; align-items: start; }
+.abas { display: grid; gap: 4px; position: sticky; top: 96px; }
+.abas button { text-align: left; border: 0; background: none; padding: 11px 14px; border-radius: 10px; min-height: 44px; }
+.abas button:hover { background: var(--linha); } .abas button[aria-current] { background: var(--tinta); color: var(--fundo); font-weight: 600; }
+.area > h2 { font-size: 30px; font-weight: 700; } .area > .dica { color: var(--suave); margin: 8px 0 20px; max-width: 65ch; }
+.area h3.grupo { font-size: 19px; margin: 28px 0 8px; }
+.itens { list-style: none; margin: 0 0 18px; padding: 0; background: var(--papel); border-radius: var(--raio); }
+.itens li { display: flex; align-items: center; gap: 4px; padding: 10px 10px 10px 18px; border-top: 1px solid var(--linha); } .itens li:first-child { border: 0; }
+.itens .d { flex: 1; min-width: 0; line-height: 1.35; } .itens b { font-weight: 500; display: block; } .itens small { color: var(--suave); font-size: 15px; overflow-wrap: anywhere; }
+.itens .fora .d { opacity: .6; } .etq { display: inline-block; font-size: 14px; font-weight: 500; padding: 1px 9px; border-radius: 6px; background: var(--ipe); color: #2b2000; margin-left: 8px; }
+.itens .b.so .ic { width: 21px; height: 21px; }
+.alerta { background: var(--ipe); color: #2b2000; border-radius: var(--raio); padding: 14px 18px; margin: 0 0 20px; } .alerta ul { margin: 6px 0 0; padding-left: 20px; }
+.erro { color: #fff; background: #b3161b; border-radius: 10px; padding: 11px 15px; margin: 0 0 14px; } .erro:empty { display: none; }
+form.f { display: grid; gap: 17px; } .campo2 { display: grid; gap: 6px; } .campo2 > span, .campo2 > legend { font-weight: 500; padding: 0; } .campo2 small { color: var(--suave); font-size: 15px; line-height: 1.35; }
+fieldset.campo2 { border: 0; margin: 0; padding: 0; min-width: 0; }
+.g input:not([type=checkbox]):not([type=radio]):not([type=file]), .g select, .g textarea { width: 100%; min-height: 46px; padding: 9px 12px; border: 2px solid var(--linha); border-radius: 10px; background: var(--papel); color: inherit; font: inherit; }
+.g textarea { min-height: 88px; resize: vertical; } .g input:focus, .g select:focus, .g textarea:focus, .editor:focus { border-color: var(--folha); outline: 3px solid color-mix(in srgb, var(--folha) 30%, transparent); box-shadow: none; }
+.duas { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; } .marca-op { display: flex; gap: 10px; align-items: center; min-height: 40px; } .marca-op input { width: 20px; height: 20px; accent-color: var(--folha); flex: none; }
+.icones { display: flex; flex-wrap: wrap; gap: 6px; } .icones label { position: relative; } .icones input { position: absolute; opacity: 0; width: 46px !important; height: 46px; margin: 0; cursor: pointer; }
+.icones span { width: 46px; height: 46px; display: grid; place-items: center; border: 2px solid var(--linha); border-radius: 10px; } .icones input:checked + span { background: var(--quadro); border-color: var(--quadro); color: #fff; } .icones input:focus-visible + span { outline: 3px solid var(--ipe); }
+dialog { border: 0; border-radius: 18px; padding: 0; background: var(--fundo); color: inherit; width: min(720px, 100vw - 20px); max-height: calc(100dvh - 24px); } dialog::backdrop { background: rgb(4 20 10 / .6); }
+dialog.grande { width: min(980px, 100vw - 20px); } dialog .corpo { padding: 24px 26px 26px; } dialog h2 { font-size: 25px; margin-bottom: 18px; }
+.acoes { position: sticky; bottom: 0; background: var(--fundo); display: flex; gap: 10px; flex-wrap: wrap; padding: 14px 0 16px; margin: 4px 0 -26px; }
+.ferr { display: flex; flex-wrap: wrap; gap: 6px; } .ferr .b { min-height: 40px; padding: 5px 13px; }
+.editor { background: var(--papel); border: 2px solid var(--linha); border-radius: 10px; padding: 6px 20px 16px; min-height: 260px; max-height: 50vh; overflow: auto; max-width: none; }
+.editor > :first-child { margin-top: 12px; }
+.previa { position: fixed; inset: 0; z-index: 8; background: var(--tinta); display: grid; grid-template-rows: auto 1fr; } .previa .tb { display: flex; flex-wrap: wrap; gap: 10px; padding: 10px 16px; align-items: center; color: var(--fundo); } .previa .tb span { margin-right: auto; } .previa .b { color: var(--tinta); } .previa .b.forte { color: #fff; }
+.previa iframe { width: 100%; height: 100%; border: 0; background: var(--fundo); justify-self: center; } .previa.cel iframe { width: min(390px, 100%); }
+.entrar { width: min(430px, 100% - 32px) !important; padding: 8vh 0 60px; } .entrar h1 { font-size: 36px; font-weight: 800; letter-spacing: -.02em; } .entrar > p { color: var(--suave); margin: 10px 0 24px; }
+.capa-foto { max-width: 520px; width: 100%; border-radius: var(--raio); display: block; margin-bottom: 14px; }
+#recado { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 20; background: var(--tinta); color: var(--fundo); padding: 13px 20px; border-radius: 12px; max-width: calc(100vw - 30px); font-weight: 500; } #recado:empty { display: none; }
+@media (max-width: 760px) {
+  .painel { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-top: 12px; } .abas { position: static; display: flex; overflow-x: auto; margin: 0 -16px; padding: 4px 16px; } .abas button { white-space: nowrap; }
+  .duas { grid-template-columns: 1fr; } .itens li { flex-wrap: wrap; justify-content: flex-end; padding-left: 14px; } .itens .d { flex: 1 1 100%; } dialog .corpo { padding: 18px 16px; } .barra h1 { flex: 1 1 100%; }
+}
+.icones .fig { font-size: 24px; border: 0; width: auto; height: auto; }
+.g .barra { position: sticky; }
