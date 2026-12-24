@@ -1,0 +1,24 @@
+# Lê os editais do campus duas vezes por dia (7h e 18h de Gurupi) e atualiza editais.json. Feito em site/robo; não editar aqui.
+name: Editais
+on:
+  schedule: [{ cron: '17 10,21 * * *' }]
+  workflow_dispatch:
+permissions: { contents: write, pages: write }
+concurrency: editais
+jobs:
+  ler:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get install -y -q poppler-utils > /dev/null
+      - run: mkdir -p /tmp/textos && TEXTOS=/tmp/textos node .github/robo/editais.js editais.json .github/robo/resumos.json
+      - uses: actions/upload-artifact@v4
+        with: { name: textos, path: /tmp/textos, retention-days: 5, if-no-files-found: ignore }
+      - name: Gravar e publicar
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          git config user.name "Robo dos editais"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add editais.json; git diff --cached --quiet && exit 0
+          git commit -q -m "Atualiza os editais"; git pull -q --rebase; git push -q
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" > /dev/null || true
