@@ -125,7 +125,7 @@
   }
 
   /* ---------- editais (lidos do portal do IFTO por um robô: site/robo) ---------- */
-  var EDITAIS = null, verTodos = false;
+  var EDITAIS = null;
   function dia(t) { return t ? t.slice(8, 10) + '/' + t.slice(5, 7) + (t.slice(0, 4) !== String(new Date().getFullYear()) ? '/' + t.slice(0, 4) : '') : ''; }
   function cartaoEdital(e) {
     var s = N.situacaoEdital(e, Date.now()), u = s.ultimo;
@@ -140,15 +140,13 @@
     var corpo = h('div', { class: 'editais', 'aria-live': 'polite' }), portal = 'https://portal.ifto.edu.br/gurupi/campus-gurupi/seletivos';
     document.body.style.setProperty('--c', '#1f6f8b');
     main.replaceChildren(h('article', { class: 'pagina larga', style: '--c:#1f6f8b' }, h('a', { class: 'volta', href: '#/' }, icone('voltar'), 'Voltar ao início'),
-      h('header', { class: 'tampa' }, figura('megafone'), h('div', null, h('h1', { tabindex: '-1', text: 'Editais do campus' }), h('p', { text: 'O que está valendo, em poucas palavras.' }))), corpo));
+      h('header', { class: 'tampa' }, figura('megafone'), h('div', null, h('h1', { tabindex: '-1', text: 'Editais do campus' }), h('p', { text: 'Só os que estão em andamento, em poucas palavras.' }))), corpo));
     document.title = 'Editais | Central do Estudante';
     function mostra() {
-      var l = N.ordenarEditais(EDITAIS.editais, Date.now()), abertos = l.filter(function (e) { return N.situacaoEdital(e, Date.now()).estado !== 'fim'; }), fim = l.filter(function (e) { return abertos.indexOf(e) < 0; });
+      var agora = Date.now(), l = N.ordenarEditais(EDITAIS.editais, agora).filter(function (e) { return N.situacaoEdital(e, agora).estado !== 'fim'; });
       corpo.replaceChildren(
-        abertos.length ? h('ul', { class: 'lista-ed' }, abertos.map(cartaoEdital)) : h('p', { class: 'vazio', text: 'Nenhum edital em andamento agora.' }),
-        fim.length ? h('button', { type: 'button', class: 'chip ver-fim', 'aria-expanded': String(verTodos), text: (verTodos ? 'Esconder' : 'Ver') + ' os encerrados ou com resultado (' + fim.length + ')', onclick: function () { verTodos = !verTodos; mostra(); corpo.querySelector('.ver-fim').focus(); } }) : '',
-        verTodos && fim.length ? h('ul', { class: 'lista-ed' }, fim.map(cartaoEdital)) : '',
-        h('p', { class: 'nota-ed' }, 'Resumos para facilitar a leitura: vale o que está no edital. Lido do ', link(portal, { text: 'portal do IFTO' }), ' em ' + new Date(EDITAIS.conferido).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: 'America/Araguaina' }).replace(',', ' às') + '.'));
+        l.length ? h('ul', { class: 'lista-ed' }, l.map(cartaoEdital)) : h('p', { class: 'vazio', text: 'Nenhum edital em andamento agora.' }),
+        h('p', { class: 'nota-ed' }, 'Resumos para facilitar a leitura: vale o que está no edital. Os antigos ficam no ', link(portal, { text: 'portal do IFTO' }), '. Lista conferida em ' + new Date(EDITAIS.conferido).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: 'America/Araguaina' }).replace(',', ' às') + '.'));
     }
     if (EDITAIS) { mostra(); return; }
     corpo.append(h('p', { class: 'vazio', text: 'Carregando os editais...' }));

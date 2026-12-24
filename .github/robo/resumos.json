@@ -1,8 +1,8 @@
 {
- "48/2026": { "curto": "TCC da graduação 2027/1", "resumo": "São duas etapas: primeiro o registro do início do TCC; depois, a inscrição para a defesa. Tudo pelo site da Defesa de TCC.", "quem": "Engenharia Civil, Teatro, Gestão Pública e Produção de Grãos", "inscricao": "Registro até 19/02/2027, às 18h. Defesa: 23 a 29/04/2027, até as 18h", "de": "2026-12-11", "ate": "2027-02-19T18:00", "continua": true },
+ "48/2026": { "curto": "TCC da graduação 2027/1", "resumo": "São duas etapas: primeiro o registro do início do TCC; depois, a inscrição para a defesa. Tudo pelo site da Defesa de TCC.", "quem": "Engenharia Civil, Teatro, Gestão Pública e Produção de Grãos", "inscricao": "Registro até 19/02/2027, às 18h. Defesa: 23 a 29/04/2027, até as 18h", "de": "2026-12-11", "ate": "2027-02-19T18:00", "continua": "2027-05-31" },
  "45/2026": { "curto": "Estudantes na alimentação escolar (PNAE)", "resumo": "Seleção de estudantes para participar das ações da alimentação escolar no campus." },
- "44/2026": { "curto": "Estagiários para o campus: prorrogação", "resumo": "Prorroga a seleção para contratar estagiários no Campus Gurupi." },
- "70/2026": { "curto": "Ensino Médio Integrado 2027", "resumo": "Seleção de novos alunos. As chamadas para matrícula saem aqui: confira sempre a mais recente.", "continua": true },
+ "44/2026": { "curto": "Seleção de estagiários de 2025: validade", "resumo": "Prorroga por um ano a validade da seleção de estagiários de 2025. Não abre novas inscrições.", "fim": true },
+ "70/2026": { "curto": "Ensino Médio Integrado 2027", "resumo": "Seleção de novos alunos. As chamadas para matrícula saem aqui: confira sempre a mais recente.", "continua": "2027-02-28" },
  "43/2026": { "curto": "Defesa de TCC de Teatro 2026/2", "resumo": "Inscrição para a defesa de TCC da Licenciatura em Teatro." },
  "41/2026": { "curto": "Projetos de ensino 2027/1", "resumo": "Seleção de projetos de ensino do campus para o semestre 2027/1." },
  "40/2026": { "curto": "FECITEG 2026, a feira de ciências", "resumo": "Regras da feira, com trabalhos feitos por estudantes do nível médio do campus.", "fim": true },

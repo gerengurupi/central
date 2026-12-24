@@ -97,7 +97,7 @@ main { padding: 18px 0 34px; } main > * + * { margin-top: 18px; }
 .edital dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 3px 10px; margin: 9px 0 0; } .edital dt { color: var(--suave); } .edital dd { margin: 0; overflow-wrap: anywhere; }
 .acoes { margin-top: auto; padding-top: 11px; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; } .acoes .botao { min-height: 40px; padding: 6px 15px; font-size: 15.5px; }
 .acoes summary { cursor: pointer; padding: 9px 0; color: var(--folha-texto); font-weight: 500; } .acoes details[open] { flex-basis: 100%; } .acoes ul { margin: 0; padding-left: 19px; } .acoes li { margin: 5px 0; overflow-wrap: anywhere; } .acoes small { color: var(--suave); font-size: 14px; }
-.ver-fim { margin: 14px 0; } .nota-ed { margin-top: 14px; color: var(--suave); font-size: 15px; }
+.nota-ed { margin-top: 14px; color: var(--suave); font-size: 15px; }
 
 /* celular: tela de aplicativo, com capa de ponta a ponta, ícones, listas e barra embaixo */
 @media (max-width: 760px) {
