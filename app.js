@@ -103,7 +103,7 @@
       } });
     }
     var troca = h('div', { class: 'publico', role: 'group', 'aria-label': 'Mostrar primeiro o que serve para' }, escolher('estudante'), escolher('servidor'));
-    var capa = h('section', { class: 'capa' }, h('h1', { tabindex: '-1', text: 'O que você precisa hoje?' }), h('p', { text: 'Notas, horários, documentos, auxílios e inscrições do Campus Gurupi.' }), h('div', { class: 'linha-busca' }, b, troca));
+    var capa = h('section', { class: 'capa' }, h('h1', { tabindex: '-1', text: 'O que você precisa hoje?' }), h('p', { text: 'Notas, horários, documentos, auxílios e inscrições.' }), h('div', { class: 'linha-busca' }, b, troca));
     function resto() { while (capa.nextSibling) capa.nextSibling.remove(); main.append(prazos(), vitrine(), secretaria()); }
     main.replaceChildren(capa); resto();
     document.title = 'Central do Estudante | IFTO Campus Gurupi';
