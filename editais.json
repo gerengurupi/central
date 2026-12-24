@@ -1,6 +1,6 @@
 {
- "conferido": "2026-12-24T17:25Z",
- "fonte": "https://portal.ifto.edu.br/gurupi/campus-gurupi/seletivos/",
+ "conferido": "2026-12-24T17:36Z",
+ "fonte": "https://portal.ifto.edu.br/gurupi/campus-gurupi/seletivos",
  "editais": [
   {
    "id": "edital-n-o-48-2026-regulamento-para-a-formalizacao-e-para-as-inscricoes-de-defesa-de-trabalho-de-conclusao-dos-cursos-de",
@@ -50,7 +50,10 @@
      "data": "2026-12-11T16:49"
     }
    ],
-   "pdf": "",
+   "objeto": "Regulamento para a formalização e para as inscrições de defesa de Trabalho de Conclusão dos Cursos de Graduação do Campus Gurupi do IFTO: Bacharelado em Engenharia Civil, Licenciatura em Teatro, Tecnologia em Gestão Pública e…",
+   "periodo": "11 de dezembro de 2026 a 19 de fevereiro de 2027",
+   "lido": true,
+   "pdf": "https://portal.ifto.edu.br/gurupi/campus-gurupi/seletivos/edital-n-o-48-2026-regulamento-para-a-formalizacao-e-para-as-inscricoes-de-defesa-de-trabalho-de-conclusao-dos-cursos-de-graduacao-do-campus-gurupi-do-ifto-para-o-semestre-2027-1/edital-48-2026.pdf",
    "curto": "TCC da graduação 2027/1",
    "resumo": "São duas etapas: primeiro o registro do início do TCC; depois, a inscrição para a defesa. Tudo pelo site da Defesa de TCC.",
    "quem": "Engenharia Civil, Teatro, Gestão Pública e Produção de Grãos",
@@ -92,7 +95,7 @@
      "data": "2026-12-04T09:53"
     }
    ],
-   "pdf": "",
+   "pdf": "https://portal.ifto.edu.br/gurupi/campus-gurupi/seletivos/edital-n-o-45-2026-selecao-de-estudantes-para-participar-do-projeto-construindo-a-alimentacao-escolar-participacao-de-estudantes-nas-acoes-do-programa-nacional-de-alimentacao-escolar-pnae-no-instituto-federal-de-educacao-ciencia-e-tecnologia-do-tocantins/edital-45-2026-pnae.pdf",
    "curto": "Estudantes na alimentação escolar (PNAE)",
    "resumo": "Seleção de estudantes para participar das ações da alimentação escolar no campus."
   },
@@ -102,8 +105,14 @@
    "publicado": "2026-12-03",
    "numero": "44/2026",
    "titulo": "Edital de Prorrogação do Processo Seletivo para Contratação de Estagiários",
-   "docs": [],
-   "pdf": "",
+   "docs": [
+    {
+     "nome": "EDITAL Nº 44/2026/GUR/REI/IFTO, de 1° de Dezembro de 2026",
+     "link": "https://portal.ifto.edu.br/gurupi/campus-gurupi/seletivos/edital-n-o-44-2026-edital-de-prorrogacao-do-processo-seletivo-para-contratacao-de-estagiarios-campus-gurupi-do-ifto/prorrogacao-da-validade-edital-44-2026.pdf",
+     "data": "2026-12-03T18:53"
+    }
+   ],
+   "pdf": "https://portal.ifto.edu.br/gurupi/campus-gurupi/seletivos/edital-n-o-44-2026-edital-de-prorrogacao-do-processo-seletivo-para-contratacao-de-estagiarios-campus-gurupi-do-ifto/prorrogacao-da-validade-edital-44-2026.pdf",
    "curto": "Estagiários para o campus: prorrogação",
    "resumo": "Prorroga a seleção para contratar estagiários no Campus Gurupi."
   },
@@ -165,7 +174,10 @@
      "data": "2026-11-30T20:36"
     }
    ],
-   "pdf": "",
+   "objeto": "2ª Chamada da Lista Remanescente do Processo Seletivo Unificado 2027/1 para cursos Técnicos ofertados pelo Campus Gurupi do Instituto Federal do Tocantins para ingresso no 1º semestre de 2027",
+   "periodo": "",
+   "lido": true,
+   "pdf": "https://portal.ifto.edu.br/gurupi/campus-gurupi/seletivos/edital-n-o-70-2026-processo-seletivo-para-os-cursos-do-ensino-medio-integrado-2027-do-instituto-federal-de-educacao-ciencia-e-tecnologia-do-tocantins-ps-integrado/sei_3434424_etapas_do_edital.pdf",
    "curto": "Ensino Médio Integrado 2027",
    "resumo": "Seleção de novos alunos. As chamadas para matrícula saem aqui: confira sempre a mais recente.",
    "continua": true
@@ -233,7 +245,10 @@
      "data": "2026-11-25T19:37"
     }
    ],
-   "pdf": "",
+   "objeto": "Regulamento para o Procedimento de Inscrição para Defesa de Trabalho Conclusão do Curso de Graduação de Licenciatura em Teatro do Campus Gurupi do IFTO para o semestre de 2026.2, conforme segue: 1",
+   "periodo": "26 de novembro a 03 de dezembro de 2026",
+   "lido": true,
+   "pdf": "https://portal.ifto.edu.br/gurupi/campus-gurupi/seletivos/edital-n-o-43-2026-regulamento-para-o-procedimento-de-inscricoes-para-defesa-de-trabalho-de-conclusao-do-curso-de-graduacao-de-licenciatura-em-teatro-para-o-semestre-2026.2/edital-43-2026.pdf",
    "curto": "Defesa de TCC de Teatro 2026/2",
    "resumo": "Inscrição para a defesa de TCC da Licenciatura em Teatro."
   },
@@ -330,7 +345,7 @@
      "data": "2026-10-14T20:57"
     }
    ],
-   "pdf": "",
+   "pdf": "https://portal.ifto.edu.br/gurupi/campus-gurupi/seletivos/edital-n-o-41-2026-edital-para-projetos-de-ensino-do-campus-gurupi/edital-41-2026-2.pdf",
    "curto": "Projetos de ensino 2027/1",
    "resumo": "Seleção de projetos de ensino do campus para o semestre 2027/1."
   },
@@ -357,7 +372,10 @@
      "data": "2026-09-24T16:48"
     }
    ],
-   "pdf": "",
+   "objeto": "Realização do Edital de Regulamento da Feira Cientíﬁca e Tecnológica de Gurupi FECITEG, de acordo com as disposições deste Edital, suas alterações, e demais regulamentações pertinentes, conforme segue: 1",
+   "periodo": "25 de setembro a 9 de outubro de 2026",
+   "lido": true,
+   "pdf": "https://portal.ifto.edu.br/gurupi/campus-gurupi/seletivos/edital-n-o-40-2026-edital-de-regulamento-da-feira-cientifica-e-tecnologica-de-gurupi-feciteg-2026/edital-40-2026.pdf",
    "curto": "FECITEG 2026, a feira de ciências",
    "resumo": "Regras da feira, com trabalhos feitos por estudantes do nível médio do campus.",
    "fim": true
@@ -390,7 +408,10 @@
      "data": "2026-09-01T15:14"
     }
    ],
-   "pdf": "",
+   "objeto": "Presente Edital de Seleção de Estudantes para participação no IFestival 2026, que acontecerá entre os dias 03 a 06 de novembro de 2026, no Instituto Federal do Tocantins, Campus Araguatins - TO, com o tema \"Elas em cena -…",
+   "periodo": "",
+   "lido": true,
+   "pdf": "https://portal.ifto.edu.br/gurupi/campus-gurupi/seletivos/edital-n-o-38-2026-regulamento-geral-da-seletiva-para-13o-festival-de-talentos-estudantis-do-ifto-ifestival-2026-campus-gurupi/edital-38-2026.pdf",
    "curto": "IFestival 2026",
    "resumo": "Seleção de apresentações artísticas de estudantes para o festival, marcado para 3 a 6/11/2026 em Araguatins.",
    "fim": true
@@ -401,8 +422,79 @@
    "publicado": "2026-08-25",
    "numero": "37/2026",
    "titulo": "Seleção de Monitor Remunerado para atuar em Atividades de Ensino Presencial",
-   "docs": [],
-   "pdf": "",
+   "docs": [
+    {
+     "nome": "Resultado Definitivo",
+     "link": "https://portal.ifto.edu.br/gurupi/campus-gurupi/seletivos/edital-n-o-37-2026-edital-de-selecao-de-monitor-remunerado-para-atuar-em-atividades-de-ensino-presencial/resultado-definitivo-edital-37-2026.pdf",
+     "data": "2026-09-04T15:07"
+    },
+    {
+     "nome": "Resultado Preliminar",
+     "link": "https://portal.ifto.edu.br/gurupi/campus-gurupi/seletivos/edital-n-o-37-2026-edital-de-selecao-de-monitor-remunerado-para-atuar-em-atividades-de-ensino-presencial/resultado-preliminar-edital-37-2026.pdf",
+     "data": "2026-09-02T16:03"
+    },
+    {
+     "nome": "Homologação final das Inscrições",
+     "link": "https://portal.ifto.edu.br/gurupi/campus-gurupi/seletivos/edital-n-o-37-2026-edital-de-selecao-de-monitor-remunerado-para-atuar-em-atividades-de-ensino-presencial/homologacao-final-das-inscricoes-edital-37-2026.pdf",
+     "data": "2026-08-28T14:54"
+    },
+    {
+     "nome": "Homologação preliminar das Inscrições",
+     "link": "https://portal.ifto.edu.br/gurupi/campus-gurupi/seletivos/edital-n-o-37-2026-edital-de-selecao-de-monitor-remunerado-para-atuar-em-atividades-de-ensino-presencial/homologacao-preliminar-das-inscricoes-edital-37-2026.pdf",
+     "data": "2026-08-27T16:35"
+    },
+    {
+     "nome": "Anexo IX",
+     "link": "https://portal.ifto.edu.br/gurupi/campus-gurupi/seletivos/edital-n-o-37-2026-edital-de-selecao-de-monitor-remunerado-para-atuar-em-atividades-de-ensino-presencial/anexo-ix-edital-37-2026.pdf",
+     "data": "2026-08-25T12:02"
+    },
+    {
+     "nome": "Anexo VIII",
+     "link": "https://portal.ifto.edu.br/gurupi/campus-gurupi/seletivos/edital-n-o-37-2026-edital-de-selecao-de-monitor-remunerado-para-atuar-em-atividades-de-ensino-presencial/anexo-viii-edital-37-2026.pdf",
+     "data": "2026-08-25T12:00"
+    },
+    {
+     "nome": "Anexo VII",
+     "link": "https://portal.ifto.edu.br/gurupi/campus-gurupi/seletivos/edital-n-o-37-2026-edital-de-selecao-de-monitor-remunerado-para-atuar-em-atividades-de-ensino-presencial/anexo-vii-edital-37-2026.pdf",
+     "data": "2026-08-25T11:58"
+    },
+    {
+     "nome": "Anexo V",
+     "link": "https://portal.ifto.edu.br/gurupi/campus-gurupi/seletivos/edital-n-o-37-2026-edital-de-selecao-de-monitor-remunerado-para-atuar-em-atividades-de-ensino-presencial/anexo-v-edital-37-2026.pdf",
+     "data": "2026-08-25T11:55"
+    },
+    {
+     "nome": "Anexo IV",
+     "link": "https://portal.ifto.edu.br/gurupi/campus-gurupi/seletivos/edital-n-o-37-2026-edital-de-selecao-de-monitor-remunerado-para-atuar-em-atividades-de-ensino-presencial/anexo-iv-edital-37-2026.pdf",
+     "data": "2026-08-25T11:54"
+    },
+    {
+     "nome": "Anexo III",
+     "link": "https://portal.ifto.edu.br/gurupi/campus-gurupi/seletivos/edital-n-o-37-2026-edital-de-selecao-de-monitor-remunerado-para-atuar-em-atividades-de-ensino-presencial/anexo-iii-edital-37-2026.pdf",
+     "data": "2026-08-25T11:53"
+    },
+    {
+     "nome": "Anexo II",
+     "link": "https://portal.ifto.edu.br/gurupi/campus-gurupi/seletivos/edital-n-o-37-2026-edital-de-selecao-de-monitor-remunerado-para-atuar-em-atividades-de-ensino-presencial/anexo-ii-edital-37-2026.pdf",
+     "data": "2026-08-25T11:52"
+    },
+    {
+     "nome": "Anexo I",
+     "link": "https://portal.ifto.edu.br/gurupi/campus-gurupi/seletivos/edital-n-o-37-2026-edital-de-selecao-de-monitor-remunerado-para-atuar-em-atividades-de-ensino-presencial/anexo-i-edital-37-2026.pdf",
+     "data": "2026-08-25T11:50"
+    },
+    {
+     "nome": "EDITAL Nº 37/2026/CAMPUS GURUPI/IFTO, DE 24 DE AGOSTO DE 2026",
+     "link": "https://portal.ifto.edu.br/gurupi/campus-gurupi/seletivos/edital-n-o-37-2026-edital-de-selecao-de-monitor-remunerado-para-atuar-em-atividades-de-ensino-presencial/edital-37-2026-selecao-de-monitor-remunerado-para-atuar-em-atividades-de-ensino-presencial.pdf",
+     "data": "2026-08-25T11:47"
+    },
+    {
+     "nome": "Anexo VI",
+     "link": "https://portal.ifto.edu.br/gurupi/campus-gurupi/seletivos/edital-n-o-37-2026-edital-de-selecao-de-monitor-remunerado-para-atuar-em-atividades-de-ensino-presencial/anexo-vi-edital-37-2026.pdf",
+     "data": "2026-08-25T00:00"
+    }
+   ],
+   "pdf": "https://portal.ifto.edu.br/gurupi/campus-gurupi/seletivos/edital-n-o-37-2026-edital-de-selecao-de-monitor-remunerado-para-atuar-em-atividades-de-ensino-presencial/edital-37-2026-selecao-de-monitor-remunerado-para-atuar-em-atividades-de-ensino-presencial.pdf",
    "curto": "Monitor remunerado",
    "resumo": "Seleção de monitores remunerados para atividades de ensino presencial."
   },
@@ -422,9 +514,54 @@
      "nome": "Resultado Preliminar",
      "link": "https://portal.ifto.edu.br/gurupi/campus-gurupi/seletivos/edital-n-o-36-2026-edital-de-selecao-de-propostas-para-concessao-de-auxilio-financeiro-destinado-a-eventos-de-extensao-2013-2026-2/resultado-preliminar-edital-36-2026.pdf",
      "data": "2026-09-29T17:23"
+    },
+    {
+     "nome": "Retificação nº 2",
+     "link": "https://portal.ifto.edu.br/gurupi/campus-gurupi/seletivos/edital-n-o-36-2026-edital-de-selecao-de-propostas-para-concessao-de-auxilio-financeiro-destinado-a-eventos-de-extensao-2013-2026-2/retificacao-2-edital-36-2026.pdf",
+     "data": "2026-09-28T15:43"
+    },
+    {
+     "nome": "Homologação das Inscrições",
+     "link": "https://portal.ifto.edu.br/gurupi/campus-gurupi/seletivos/edital-n-o-36-2026-edital-de-selecao-de-propostas-para-concessao-de-auxilio-financeiro-destinado-a-eventos-de-extensao-2013-2026-2/homolocacao-das-inscricoes-edital-36-2026.pdf",
+     "data": "2026-09-25T16:44"
+    },
+    {
+     "nome": "Retificação nº 1",
+     "link": "https://portal.ifto.edu.br/gurupi/campus-gurupi/seletivos/edital-n-o-36-2026-edital-de-selecao-de-propostas-para-concessao-de-auxilio-financeiro-destinado-a-eventos-de-extensao-2013-2026-2/retificacao-1-edital-36-2026.pdf",
+     "data": "2026-09-14T16:54"
+    },
+    {
+     "nome": "Anexo V",
+     "link": "https://portal.ifto.edu.br/gurupi/campus-gurupi/seletivos/edital-n-o-36-2026-edital-de-selecao-de-propostas-para-concessao-de-auxilio-financeiro-destinado-a-eventos-de-extensao-2013-2026-2/anexo-v-edital-36-2026.pdf",
+     "data": "2026-08-24T18:35"
+    },
+    {
+     "nome": "Anexo IV",
+     "link": "https://portal.ifto.edu.br/gurupi/campus-gurupi/seletivos/edital-n-o-36-2026-edital-de-selecao-de-propostas-para-concessao-de-auxilio-financeiro-destinado-a-eventos-de-extensao-2013-2026-2/anexo-iv-edital-36-2026.pdf",
+     "data": "2026-08-24T18:34"
+    },
+    {
+     "nome": "Anexo III",
+     "link": "https://portal.ifto.edu.br/gurupi/campus-gurupi/seletivos/edital-n-o-36-2026-edital-de-selecao-de-propostas-para-concessao-de-auxilio-financeiro-destinado-a-eventos-de-extensao-2013-2026-2/anexo-iii-edital-36-2026.pdf",
+     "data": "2026-08-24T18:32"
+    },
+    {
+     "nome": "Anexo II",
+     "link": "https://portal.ifto.edu.br/gurupi/campus-gurupi/seletivos/edital-n-o-36-2026-edital-de-selecao-de-propostas-para-concessao-de-auxilio-financeiro-destinado-a-eventos-de-extensao-2013-2026-2/anexo-ii-edital-36-2026.pdf",
+     "data": "2026-08-24T18:31"
+    },
+    {
+     "nome": "Anexo I",
+     "link": "https://portal.ifto.edu.br/gurupi/campus-gurupi/seletivos/edital-n-o-36-2026-edital-de-selecao-de-propostas-para-concessao-de-auxilio-financeiro-destinado-a-eventos-de-extensao-2013-2026-2/anexo-i-edital-36-2026.pdf",
+     "data": "2026-08-24T18:30"
+    },
+    {
+     "nome": "Edital n.º 36/2026/GUR/REI/IFTO, de 24 de agosto de 2026",
+     "link": "https://portal.ifto.edu.br/gurupi/campus-gurupi/seletivos/edital-n-o-36-2026-edital-de-selecao-de-propostas-para-concessao-de-auxilio-financeiro-destinado-a-eventos-de-extensao-2013-2026-2/edital-36-2026-selecao-de-propostas-para-concessao-de-auxilio-financeiro-destinado-a-eventos-de-extensao-2013-2026-2.pdf",
+     "data": "2026-08-24T18:28"
     }
    ],
-   "pdf": "",
+   "pdf": "https://portal.ifto.edu.br/gurupi/campus-gurupi/seletivos/edital-n-o-36-2026-edital-de-selecao-de-propostas-para-concessao-de-auxilio-financeiro-destinado-a-eventos-de-extensao-2013-2026-2/edital-36-2026-selecao-de-propostas-para-concessao-de-auxilio-financeiro-destinado-a-eventos-de-extensao-2013-2026-2.pdf",
    "curto": "Auxílio para eventos de extensão 2026/2",
    "resumo": "Seleção de propostas de eventos de extensão que vão receber auxílio financeiro."
   }
