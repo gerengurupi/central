@@ -31,7 +31,8 @@ main { padding: 18px 0 34px; } main > * + * { margin-top: 18px; }
 .capa { position: relative; z-index: 3; color: #fff; border-radius: 22px; padding: 46px 44px 48px; min-height: 372px; display: flex; flex-direction: column; justify-content: center; box-shadow: var(--sombra);
   background: url(cena.svg) right bottom / auto 100% no-repeat, linear-gradient(100deg, #14532a 30%, #1f7a4a 62%, #3d9c8a); }
 .com-foto .capa { background: linear-gradient(100deg, rgb(16 72 33 / .97) 34%, rgb(24 100 46 / .35) 75%), var(--foto) center / cover; }
-.capa > * { max-width: 510px; width: 100%; }
+.capa > * { max-width: 440px; width: 100%; }
+@media (min-width: 761px) and (max-width: 1080px) { .capa { background-size: auto 76%, auto; } .capa > * { max-width: 350px; } }
 .capa h1 { font-size: clamp(31px, 4.6vw, 50px); font-weight: 700; letter-spacing: -.02em; line-height: 1.08; } .capa > p { margin: 12px 0 22px; font-size: 18px; }
 .linha-busca { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; } .linha-busca .busca { width: 100%; }
 .busca { position: relative; flex: 1; color: var(--tinta); }
@@ -93,9 +94,10 @@ main { padding: 18px 0 34px; } main > * + * { margin-top: 18px; }
   .pub main { padding: 0 0 30px; } .pub main > * + * { margin-top: 26px; }
   .tit { display: block; font-size: 23px; font-weight: 700; letter-spacing: -.01em; margin-bottom: 12px; }
 
-  .pub .capa { width: 100%; border-radius: 0; box-shadow: none; padding: 14px 16px 168px; min-height: 0; background: url(cena.svg) right -10px bottom 14px / auto 158px no-repeat, linear-gradient(180deg, #14532a 40%, #2a8a63); }
+  .pub .capa { width: 100%; border-radius: 0; box-shadow: none; padding: 14px 16px 190px; min-height: 0; background: url(cena.svg) right -26px bottom 12px / auto 196px no-repeat, linear-gradient(180deg, #14532a 40%, #2a8a63); }
   .pub .capa::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 24px; border-radius: 24px 24px 0 0; background: var(--fundo); }
   .com-foto .pub .capa { background: linear-gradient(180deg, #14532a 42%, rgb(20 83 42 / .15)), var(--foto) center bottom / auto 62% no-repeat, #14532a; }
+  .capa > * { max-width: none; }
   .capa h1 { font-size: 34px; font-weight: 700; line-height: 1.05; } .capa > p { display: none; }
   .linha-busca { align-items: stretch; gap: 12px; margin-top: 18px; } .busca { flex: none; } .busca .campo { border-radius: 18px; } .busca input { height: 56px; }
   .publico { align-self: flex-start; padding: 4px; border-radius: 30px; } .publico button { padding: 6px 17px; min-height: 44px; border-radius: 30px; }
