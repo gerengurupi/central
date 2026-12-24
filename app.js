@@ -59,7 +59,7 @@
     return h('section', { id: 'prazos', class: 'prazos', 'aria-label': 'Prazos do campus', hidden: !l.length }, l.map(function (a) {
       var s = N.situacao(a, Date.now()), antes = s.estado === 'antes', alvo = antes ? N.momento(a.inicio) : N.momento(a.fim, true);
       return h('article', { class: 'prazo ' + (antes ? 'antes' : 'aberto') }, h('h2', { text: a.titulo }),
-        h('p', null, h('strong', { text: antes ? 'Abre em ' + data(a.inicio) + (a.fim ? ' e vai até ' + data(a.fim) : '') : a.fim ? 'Aberto até ' + data(a.fim) : 'Aberto' }), a.texto ? '. ' + a.texto : ''),
+        h('p', null, h('strong', { text: antes ? 'Abre em ' + data(a.inicio) + (a.fim ? ' e vai até ' + data(a.fim) : '') : a.fim ? 'Aberto até ' + data(a.fim) : 'Aberto' }), a.texto ? h('span', { class: 'mais', text: '. ' + a.texto }) : ''),
         h('div', { class: 'pe' }, alvo ? [h('span', { class: 'quanto', text: antes ? 'Faltam para abrir' : 'Faltam para fechar' }), relogio(alvo)] : null, N.linkSeguro(a.link) ? link(a.link, { class: 'claro', text: a.acao || 'Abrir' }) : null));
     }));
   }
@@ -73,24 +73,25 @@
         [['sites', 'Feitos no campus', C.sites.filter(serve)], ['todos', 'Todos', C.servicos.concat(C.sites).filter(serve)]])
       .filter(function (f) { return f[2].length; });
   }
-  function cartao(s, i) {
-    var fora = /^https?:/.test(s.link), st = N.porId(C.setores, s.setor);
-    return h('li', { style: K.cor(posicao(s)) + ';--n:' + Math.min(i, 12) }, link(s.link, { class: 'cartao' }, h('div', { class: 'tampa' }, figura(s.icone), h('h3', { text: s.nome })),
+  function cartao(s, i, l) {
+    var fora = /^https?:/.test(s.link), st = N.porId(C.setores, s.setor), grupo = st ? st.nome : 'Feitos no campus';
+    return h('li', { 'data-grupo': filtro === 'todos' && (!i || l[i - 1].setor !== s.setor) ? grupo : null, style: K.cor(posicao(s)) + ';--n:' + Math.min(i, 12) }, link(s.link, { class: 'cartao' }, h('div', { class: 'tampa' }, figura(s.icone), h('h3', null, h('span', { class: s.curto ? 'longo' : null, text: s.nome }), s.curto ? h('span', { class: 'nome-curto', text: s.curto }) : null)),
       h('div', { class: 'corpo' }, h('p', { text: s.desc }), h('div', { class: 'pe' }, h('span', { class: 'etq', text: st ? st.nome : 'Feito no campus' }), h('span', { class: 'ir', 'aria-hidden': 'true', text: (fora ? 'Abrir' : /^mailto:/.test(s.link) ? 'Escrever' : 'Ver mais') + ' ›' })))));
   }
   function vitrine() {
     var fs = filtros(), chips = h('div', { class: 'chips', role: 'group', 'aria-label': 'Filtrar por assunto' }), grade = h('ul', { class: 'vitrine', id: 'vitrine' });
     if (!fs.some(function (f) { return f[0] === filtro; })) filtro = 'usados';
-    function mostra() { var f = fs.find(function (x) { return x[0] === filtro; }) || fs[0]; grade.replaceChildren.apply(grade, f[2].map(cartao)); chips.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.f === f[0])); }); }
+    function mostra() { var f = fs.find(function (x) { return x[0] === filtro; }) || fs[0]; grade.classList.toggle('apps', f[0] === 'usados'); grade.replaceChildren.apply(grade, f[2].map(cartao)); chips.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.f === f[0])); }); }
     fs.forEach(function (f) { chips.append(h('button', { type: 'button', class: 'chip', 'data-f': f[0], text: f[1] + (f[0] === 'usados' ? '' : ' (' + f[2].length + ')'), onclick: function () { filtro = f[0]; mostra(); } })); });
     mostra();
-    return h('section', { 'aria-label': 'Serviços' }, chips, grade);
+    return h('section', { id: 'servicos', 'aria-label': 'Serviços' }, h('h2', { class: 'tit', text: 'Serviços' }), chips, grade);
   }
   function secretaria() {
     var c = C.contatos.cores;
-    return h('section', { class: 'sobre' }, h('h2', { text: 'Não achou? Fale com a secretaria' }), h('p', { text: 'A ' + c.nome + ' (' + c.completo + ') cuida de matrícula, documentos e requerimentos.' }),
-      h('div', { class: 'fichas' }, c.whatsapp && link('https://wa.me/' + c.whatsapp, null, h('span', { text: 'WhatsApp' }), h('b', { text: 'Chamar agora' })), c.telefone && link('tel:+55' + c.telefone.replace(/\D/g, ''), null, h('span', { text: 'Telefone' }), h('b', { text: c.telefone })),
-        c.email && link('mailto:' + c.email, null, h('span', { text: 'E-mail' }), h('b', { text: c.email })), link(C.mapa, null, h('span', { text: 'Onde fica' }), h('b', { text: 'Abrir no mapa' }))));
+    function ficha(url, ic, nome, valor) { return link(url, null, icone(ic), h('div', null, h('span', { text: nome }), h('b', { text: valor }))); }
+    return h('section', { class: 'sobre', id: 'secretaria' }, h('h2', { text: 'Não achou? Fale com a secretaria' }), h('p', { text: 'A ' + c.nome + ' (' + c.completo + ') cuida de matrícula, documentos e requerimentos.' }),
+      h('div', { class: 'fichas' }, c.whatsapp && ficha('https://wa.me/' + c.whatsapp, 'conversa', 'WhatsApp', 'Chamar agora'), c.telefone && ficha('tel:+55' + c.telefone.replace(/\D/g, ''), 'telefone', 'Telefone', c.telefone),
+        c.email && ficha('mailto:' + c.email, 'carta', 'E-mail', c.email), ficha(C.mapa, 'local', 'Onde fica', 'Abrir no mapa')));
   }
   function inicio() {
     var b = busca();
@@ -118,6 +119,7 @@
     if (!p) p = { titulo: 'Página não encontrada', resumo: 'O endereço mudou ou a página saiu do ar. Volte ao início e use a busca.' };
     var t = h('div', { class: 'texto' }); t.append(limpar(p.html));
     var dono = N.itens(C).findIndex(function (x) { return x.link === '#/pagina/' + id; });
+    document.body.style.setProperty('--c', K.cor(dono).slice(4));
     main.replaceChildren(h('article', { class: 'pagina', style: K.cor(dono) }, volta, h('header', { class: 'tampa' }, figura(p.icone || 'ideia'), h('div', null, h('h1', { tabindex: '-1', text: p.titulo }), h('p', { text: p.resumo }))), p.html ? t : null, C.contatos[p.contato] ? contato(C.contatos[p.contato]) : null));
     document.title = p.titulo + ' | Central do Estudante';
   }
@@ -159,10 +161,23 @@
       h('section', null, h('h2', { text: 'Acompanhe o campus' }), C.redes.map(function (r) { return link(r[1], { text: r[0] }); }), API ? h('a', { href: 'gestor.html', text: 'Área do gestor' }) : null)));
   }
 
+  /* ---------- barra de baixo (só aparece no celular) ---------- */
+  function noInicio() { if (document.getElementById('busca')) return; history.pushState(null, '', '#/'); desenha(); }
+  function vai(id) { var e = document.getElementById(id); if (e) scrollTo({ top: e.getBoundingClientRect().top + scrollY - 10, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' }); }
+  function barra() {
+    function b(ic, nome, faz) { return h('button', { type: 'button', onclick: function () { noInicio(); faz(); } }, icone(ic), h('span', { text: nome })); }
+    document.body.append(h('nav', { class: 'barra-cel', 'aria-label': 'Atalhos' },
+      b('casa', 'Início', function () { scrollTo({ top: 0, behavior: 'instant' }); }),
+      b('lupa', 'Buscar', function () { document.getElementById('busca').focus({ preventScroll: true }); vai('busca'); }),
+      b('grade', 'Serviços', function () { document.querySelector('.chip[data-f=todos]').click(); vai('servicos'); }),
+      b('conversa', 'Secretaria', function () { vai('secretaria'); })));
+  }
+
   var primeira = true;
   function desenha() {
     var m = location.hash.match(/^#\/pagina\/([\w-]+)$/);
-    if (m || /^#\/./.test(location.hash)) pagina(m ? m[1] : ''); else inicio();
+    var sub = !!m || /^#\/./.test(location.hash); document.body.classList.toggle('interna', sub);
+    if (sub) pagina(m ? m[1] : ''); else inicio();
   }
   function rota() {
     if (location.hash === '#conteudo') return;
@@ -177,7 +192,7 @@
   tema.addEventListener('click', function () { raiz.dataset.tema = escuro() ? 'claro' : 'escuro'; guardar('tema', raiz.dataset.tema); pintaTema(); });
 
   addEventListener('hashchange', rota);
-  pintaTema(); rodape(); foto(); rota();
+  pintaTema(); rodape(); foto(); barra(); rota();
   if (PREVIA) {
     addEventListener('message', function (ev) { if (ev.origin === location.origin && ev.source === parent && ev.data && bom(ev.data.previa)) { C = ev.data.previa; rodape(); foto(); desenha(); } });
     parent.postMessage('central-previa-pronta', location.origin);
