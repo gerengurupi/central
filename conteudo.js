@@ -67,6 +67,7 @@ var C = {
 
     { id: 'editais', setor: 'campus', nome: 'Editais do campus', curto: 'Editais', desc: 'Resumo dos editais e resultados', link: '#/editais', palavras: 'edital editais seleção inscrição resultado estágio estagiário monitor bolsa chamada retificação', icone: 'megafone' },
     { id: 'mapa-campus', setor: 'campus', nome: 'Onde fica cada lugar', desc: 'Blocos, salas e laboratórios', link: '#/pagina/mapa', palavras: 'mapa bloco sala laboratório ginásio quadra anfiteatro onde fica localização coordenação', icone: 'mapa' },
+    { id: 'gerencia', setor: 'campus', nome: 'Gerência de Ensino', desc: 'Fale pelo WhatsApp', link: 'https://wa.me/556333115411', palavras: 'gerência gerente ensino whatsapp whats contato falar', icone: 'balao' },
     { id: 'ramais', setor: 'campus', nome: 'Telefones e ramais', curto: 'Ramais', desc: 'Contato de cada setor', link: P + 'acesso-a-informacao-gurupi/institucional/lista-de-ramais', palavras: 'ramal telefone whatsapp contato setor', icone: 'telefone' },
     { id: 'quem', setor: 'campus', nome: 'Quem é quem', curto: 'Quem é quem', desc: 'Quem responde por cada setor', link: P + 'acesso-a-informacao-gurupi/institucional/quem-e-quem', palavras: 'diretor coordenador gerente equipe servidores', icone: 'cracha' },
     { id: 'direitos', setor: 'campus', nome: 'Direitos, deveres e proibições', desc: 'As regras de convivência do campus', link: '#/pagina/direitos', palavras: 'regras regulamento uniforme advertência suspensão disciplinar bullying', icone: 'balanca' },
@@ -147,6 +148,7 @@ var C = {
   ],
   contatos: {
     cores: { nome: 'CORES', completo: 'Coordenação de Registros Escolares', email: 'cores.gurupi@ifto.edu.br', telefone: '(63) 3311-5417', whatsapp: '556333115417' },
+    gerencia: { nome: 'Gerência de Ensino', completo: 'Gerência de Ensino do Campus Gurupi', email: 'geren.gurupi@ifto.edu.br', telefone: '(63) 3311-5411', whatsapp: '556333115411' },
     coape: { nome: 'COAPE', completo: 'Coordenação de Apoio ao Ensino e Aprendizagem', email: 'coape.gurupi@ifto.edu.br', telefone: '(63) 3311-5404' },
     colae: { nome: 'COLAE', completo: 'Comissão Local de Assistência Estudantil', email: 'colae.gurupi@ifto.edu.br', telefone: '(63) 3311-5415' }
   },

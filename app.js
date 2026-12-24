@@ -87,11 +87,11 @@
     return h('section', { id: 'servicos', 'aria-label': 'Serviços' }, h('h2', { class: 'tit', text: 'Serviços' }), chips, grade);
   }
   function secretaria() {
-    var c = C.contatos.cores;
+    var c = C.contatos.cores, g = C.contatos.gerencia;
     function ficha(url, ic, nome, valor) { return link(url, null, icone(ic), h('div', null, h('span', { text: nome }), h('b', { text: valor }))); }
     return h('section', { class: 'sobre', id: 'secretaria' }, h('h2', { text: 'Não achou? Fale com a secretaria' }), h('p', { text: 'A ' + c.nome + ' (' + c.completo + ') cuida de matrícula, documentos e requerimentos.' }),
       h('div', { class: 'fichas' }, c.whatsapp && ficha('https://wa.me/' + c.whatsapp, 'conversa', 'WhatsApp', 'Chamar agora'), c.telefone && ficha('tel:+55' + c.telefone.replace(/\D/g, ''), 'telefone', 'Telefone', c.telefone),
-        c.email && ficha('mailto:' + c.email, 'carta', 'E-mail', c.email), ficha(C.mapa, 'local', 'Onde fica', 'Abrir no mapa')));
+        c.email && ficha('mailto:' + c.email, 'carta', 'E-mail', c.email), g && g.whatsapp && ficha('https://wa.me/' + g.whatsapp, 'conversa', 'Gerência de Ensino', 'WhatsApp'), ficha(C.mapa, 'local', 'Onde fica', 'Abrir no mapa')));
   }
   function inicio() {
     var b = busca();
