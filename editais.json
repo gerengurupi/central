@@ -60,7 +60,7 @@
    "inscricao": "Registro até 19/02/2027, às 18h. Defesa: 23 a 29/04/2027, até as 18h",
    "de": "2026-12-11",
    "ate": "2027-02-19T18:00",
-   "continua": true
+   "continua": "2027-05-31"
   },
   {
    "id": "edital-n-o-45-2026-selecao-de-estudantes-para-participar-do-projeto-construindo-a-alimentacao-escolar-participacao-de-es",
@@ -113,8 +113,9 @@
     }
    ],
    "pdf": "https://portal.ifto.edu.br/gurupi/campus-gurupi/seletivos/edital-n-o-44-2026-edital-de-prorrogacao-do-processo-seletivo-para-contratacao-de-estagiarios-campus-gurupi-do-ifto/prorrogacao-da-validade-edital-44-2026.pdf",
-   "curto": "Estagiários para o campus: prorrogação",
-   "resumo": "Prorroga a seleção para contratar estagiários no Campus Gurupi."
+   "curto": "Seleção de estagiários de 2025: validade",
+   "resumo": "Prorroga por um ano a validade da seleção de estagiários de 2025. Não abre novas inscrições.",
+   "fim": true
   },
   {
    "id": "edital-n-o-70-2026-processo-seletivo-para-os-cursos-do-ensino-medio-integrado-2027-do-instituto-federal-de-educacao-cien",
@@ -180,7 +181,7 @@
    "pdf": "https://portal.ifto.edu.br/gurupi/campus-gurupi/seletivos/edital-n-o-70-2026-processo-seletivo-para-os-cursos-do-ensino-medio-integrado-2027-do-instituto-federal-de-educacao-ciencia-e-tecnologia-do-tocantins-ps-integrado/sei_3434424_etapas_do_edital.pdf",
    "curto": "Ensino Médio Integrado 2027",
    "resumo": "Seleção de novos alunos. As chamadas para matrícula saem aqui: confira sempre a mais recente.",
-   "continua": true
+   "continua": "2027-02-28"
   },
   {
    "id": "edital-n-o-43-2026-regulamento-para-o-procedimento-de-inscricoes-para-defesa-de-trabalho-de-conclusao-do-curso-de-gradua",
