@@ -106,7 +106,7 @@
     var capa = h('section', { class: 'capa' }, h('h1', { tabindex: '-1', text: 'O que você precisa hoje?' }), h('p', { text: 'Notas, horários, documentos, auxílios e inscrições.' }), h('div', { class: 'linha-busca' }, b, troca));
     function resto() { while (capa.nextSibling) capa.nextSibling.remove(); main.append(prazos(), vitrine(), secretaria()); }
     main.replaceChildren(capa); resto();
-    document.title = 'Central do Estudante | IFTO Campus Gurupi';
+    document.title = 'Central Acadêmica | IFTO Campus Gurupi';
   }
 
   /* ---------- páginas de texto ---------- */
@@ -121,7 +121,7 @@
     var dono = N.itens(C).findIndex(function (x) { return x.link === '#/pagina/' + id; });
     document.body.style.setProperty('--c', K.cor(dono).slice(4));
     main.replaceChildren(h('article', { class: 'pagina', style: K.cor(dono) }, volta, h('header', { class: 'tampa' }, figura(p.icone || 'ideia'), h('div', null, h('h1', { tabindex: '-1', text: p.titulo }), h('p', { text: p.resumo }))), p.html ? t : null, C.contatos[p.contato] ? contato(C.contatos[p.contato]) : null));
-    document.title = p.titulo + ' | Central do Estudante';
+    document.title = p.titulo + ' | Central Acadêmica';
   }
 
   /* ---------- editais (lidos do portal do IFTO por um robô: site/robo) ---------- */
@@ -141,7 +141,7 @@
     document.body.style.setProperty('--c', '#1f6f8b');
     main.replaceChildren(h('article', { class: 'pagina larga', style: '--c:#1f6f8b' }, h('a', { class: 'volta', href: '#/' }, icone('voltar'), 'Voltar ao início'),
       h('header', { class: 'tampa' }, figura('megafone'), h('div', null, h('h1', { tabindex: '-1', text: 'Editais do campus' }), h('p', { text: 'Só os que estão em andamento, em poucas palavras.' }))), corpo));
-    document.title = 'Editais | Central do Estudante';
+    document.title = 'Editais | Central Acadêmica';
     function mostra() {
       var agora = Date.now(), l = N.ordenarEditais(EDITAIS.editais, agora).filter(function (e) { return N.situacaoEdital(e, agora).estado !== 'fim'; });
       corpo.replaceChildren(
