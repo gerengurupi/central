@@ -55,10 +55,10 @@
     if (acabou) { var p = document.getElementById('prazos'); if (p) p.replaceWith(prazos()); }
   }, 1000);
   function prazos() {
-    var l = N.avisosVisiveis(C.avisos, Date.now(), publico);
+    var l = N.avisosVisiveis(C.avisos, Date.now(), publico), cores = K.coresAvisos(C.avisos);
     return h('section', { id: 'prazos', class: 'prazos', 'aria-label': 'Prazos do campus', hidden: !l.length }, l.map(function (a) {
       var s = N.situacao(a, Date.now()), antes = s.estado === 'antes', alvo = antes ? N.momento(a.inicio) : N.momento(a.fim, true);
-      return h('article', { class: 'prazo ' + (antes ? 'antes' : 'aberto') }, h('h2', { text: a.titulo }),
+      return h('article', { class: 'prazo', style: 'background:' + K.fundoAviso(cores[a.id]) }, h('h2', { text: a.titulo }),
         h('p', null, h('strong', { text: antes ? 'Abre em ' + data(a.inicio) + (a.fim ? ' e vai até ' + data(a.fim) : '') : a.fim ? 'Aberto até ' + data(a.fim) : 'Aberto' }), a.texto ? h('span', { class: 'mais', text: ' ' + a.texto }) : ''),
         h('div', { class: 'pe' }, alvo ? relogio(alvo) : null, N.linkSeguro(a.link) ? link(a.link, { class: 'claro', text: a.acao || 'Abrir' }) : null));
     }));

@@ -66,5 +66,13 @@
     })(doc.body, f);
     return f;
   }
-  window.Comum = { h: h, icone: icone, link: link, guardar: guardar, ler: ler, limpar: limpar, FIGURAS: Object.keys(FIGURAS), figura: figura, cor: cor };
+  /* Cores dos avisos (letra branca por cima). Sem escolha do gestor, cada aviso pega a primeira que ninguém usa. */
+  var CORES_AVISO = { laranja: ['#a03f0d', '#bf5215'], azul: ['#214f9d', '#2f6ac8'], roxo: ['#53349b', '#7450c4'], verde: ['#17602d', '#227c3b'], rosa: ['#8f1d4b', '#bb3067'], turquesa: ['#07565d', '#0d767d'], dourado: ['#6b4e00', '#866300'] };
+  function coresAvisos(l) {
+    var nomes = Object.keys(CORES_AVISO), tem = function (n) { return nomes.indexOf(n) >= 0; }, usadas = l.map(function (a) { return a.cor; }).filter(tem), r = {};
+    l.forEach(function (a, i) { var n = a.cor; if (!tem(n)) { n = nomes.filter(function (x) { return usadas.indexOf(x) < 0; })[0] || nomes[i % nomes.length]; usadas.push(n); } r[a.id] = n; });
+    return r;
+  }
+  function fundoAviso(n) { return 'linear-gradient(135deg, ' + CORES_AVISO[n].join(', ') + ')'; }
+  window.Comum = { coresAvisos: coresAvisos, fundoAviso: fundoAviso, CORES_AVISO: Object.keys(CORES_AVISO), h: h, icone: icone, link: link, guardar: guardar, ler: ler, limpar: limpar, FIGURAS: Object.keys(FIGURAS), figura: figura, cor: cor };
 })();

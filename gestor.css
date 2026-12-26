@@ -43,3 +43,6 @@ dialog.grande { width: min(980px, 100vw - 20px); } dialog .corpo { padding: 24px
 }
 .icones .fig { font-size: 24px; border: 0; width: auto; height: auto; }
 .g .barra { position: sticky; }
+.icones .cor { border-radius: 50%; border-color: transparent; } .icones .auto { width: auto; padding: 0 14px; border-radius: 23px; border-color: var(--linha); }
+.icones input:checked + .cor:not(.auto) { border: 3px solid var(--fundo, #fff); outline: 3px solid var(--quadro); }
+.icones label:has(.auto) input { width: 100% !important; }

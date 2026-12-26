@@ -49,7 +49,7 @@ main { padding: 18px 0 34px; } main > * + * { margin-top: 18px; }
 
 /* prazos */
 .prazos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 14px; }
-.prazo { color: #fff; border-radius: var(--raio); padding: 13px 16px; box-shadow: var(--sombra); display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr; column-gap: 16px; } .prazo.aberto { background: linear-gradient(135deg, #a03f0d, #bf5215); } .prazo.antes { background: linear-gradient(135deg, #214f9d, #2f6ac8); }
+.prazo { color: #fff; border-radius: var(--raio); padding: 13px 16px; box-shadow: var(--sombra); display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr; column-gap: 16px; }
 .prazo h2 { font-size: 18.5px; font-weight: 600; } .prazo p { grid-column: 1; font-size: 16px; line-height: 1.35; margin-top: 2px; } .prazo strong { font-weight: 600; display: block; }
 .prazo .pe { grid-area: 1 / 2 / 3 / 3; align-self: center; display: grid; gap: 7px; }
 .relogio { display: flex; gap: 5px; } .relogio div { background: rgb(0 0 0 / .24); border-radius: 10px; padding: 4px 2px; width: 43px; text-align: center; line-height: 1.12; } .relogio b { display: block; font-size: 17.5px; font-weight: 700; font-variant-numeric: tabular-nums; } .relogio span { font-size: 13px; }
