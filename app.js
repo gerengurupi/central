@@ -71,11 +71,11 @@
     var todos = N.itens(C).filter(serve);
     return [['usados', 'Mais usados', C.atalhos[publico].map(function (id) { return N.porId(todos, id); }).filter(Boolean)]]
       .concat(C.setores.filter(serve).map(function (s) { return [s.id, s.nome, C.servicos.filter(function (x) { return x.setor === s.id && serve(x); })]; }),
-        [['sites', 'Feitos no campus', C.sites.filter(serve)], ['todos', 'Todos', C.servicos.concat(C.sites).filter(serve)]])
+        [['sites', 'Sites e apps', C.sites.filter(serve)], ['todos', 'Todos', C.servicos.concat(C.sites).filter(serve)]])
       .filter(function (f) { return f[2].length; });
   }
   function cartao(s, i, l) {
-    var st = N.porId(C.setores, s.setor), grupo = st ? st.nome : 'Feitos no campus';
+    var st = N.porId(C.setores, s.setor), grupo = st ? st.nome : 'Sites e apps';
     return h('li', { 'data-grupo': filtro === 'todos' && (!i || l[i - 1].setor !== s.setor) ? grupo : null, style: K.cor(posicao(s)) + ';--n:' + Math.min(i, 12) }, link(s.link, { class: 'cartao' }, h('div', { class: 'tampa' }, figura(s.icone), h('h3', null, h('span', { class: s.curto ? 'longo' : null, text: s.nome }), s.curto ? h('span', { class: 'nome-curto', text: s.curto }) : null)),
       h('div', { class: 'corpo' }, h('p', { text: s.desc }))));
   }

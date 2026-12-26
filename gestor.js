@@ -86,7 +86,7 @@
   function lista(col) { return (obra[col] || []).filter(function (x) { return N.porId(base[col], x.id) ? posso(col, x.id) : true; }); }
   var ABAS = {
     avisos: ['Avisos', telaAvisos], servicos: ['Serviços', telaServicos, function () { return conta.geral || conta.setores.length; }], paginas: ['Páginas', telaPaginas, function () { return conta.geral || conta.paginas.length; }],
-    sites: ['Sites do campus', telaSites, geral], atalhos: ['Atalhos', telaAtalhos, geral], contatos: ['Contatos', telaContatos, function () { return conta.geral || conta.paginas.length; }], capa: ['Foto da capa', telaCapa, geral],
+    sites: ['Sites e apps', telaSites, geral], atalhos: ['Atalhos', telaAtalhos, geral], contatos: ['Contatos', telaContatos, function () { return conta.geral || conta.paginas.length; }], capa: ['Foto da capa', telaCapa, geral],
     acessos: ['Acessos', telaAcessos, geral], historico: ['Histórico', telaHistorico, geral], senha: ['Minha senha', telaSenha]
   };
   function geral() { return conta.geral; }
@@ -169,7 +169,7 @@
     var d = janela(x ? 'Editar serviço' : 'Novo serviço', formulario([campo('Nome', c.nome), campo('Descrição', c.desc, 'Uma linha, abaixo do nome.'), c.lk.el, h('div', { class: 'duas' }, campo('Assunto', st), campo('Quem vê', c.pu)), campo('Palavras da busca', c.pal, 'Outros jeitos de procurar, separados por espaço. Ex.: atestado doença falta.'), campo('Nome curto', c.curto, 'Até 14 letras, para telas pequenas.'), c.ic], 'Guardar', function () { por('servicos', Object.assign(c.valor(), { setor: st.value }), x); d.close(); painel(); }, cancelar()));
   }
   function telaSites() {
-    var l = obra.sites; return [dica('São os cartões do filtro "Feitos no campus".'), novoBotao('Novo site', function () { editarSite(); }), h('ul', { class: 'itens' }, l.map(function (x) { return linha('sites', x, x.desc, editarSite, { irmaos: l }); }))];
+    var l = obra.sites; return [dica('São os cartões do filtro "Sites e apps".'), novoBotao('Novo site', function () { editarSite(); }), h('ul', { class: 'itens' }, l.map(function (x) { return linha('sites', x, x.desc, editarSite, { irmaos: l }); }))];
   }
   function editarSite(x) {
     var o = x || {}, c = camposServico(o);
