@@ -141,7 +141,7 @@
     var corpo = h('div', { class: 'editais', 'aria-live': 'polite' }), portal = 'https://portal.ifto.edu.br/gurupi/campus-gurupi/seletivos';
     document.body.style.setProperty('--c', '#1f6f8b');
     main.replaceChildren(h('article', { class: 'pagina larga', style: '--c:#1f6f8b' }, h('a', { class: 'volta', href: '#/' }, icone('voltar'), 'Voltar ao início'),
-      h('header', { class: 'tampa' }, figura('megafone'), h('div', null, h('h1', { tabindex: '-1', text: 'Editais do campus' }), h('p', { text: 'Só os que estão em andamento, em poucas palavras.' }))), corpo));
+      h('header', { class: 'tampa' }, figura('megafone'), h('div', null, h('h1', { tabindex: '-1', text: 'Editais do Campus' }), h('p', { text: 'Em andamento' }))), corpo));
     document.title = 'Editais | Central Acadêmica';
     function mostra() {
       var agora = Date.now(), l = N.ordenarEditais(EDITAIS.editais, agora).filter(function (e) { return N.situacaoEdital(e, agora).estado !== 'fim'; });
