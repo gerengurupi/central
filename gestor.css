@@ -46,3 +46,4 @@ dialog.grande { width: min(980px, 100vw - 20px); } dialog .corpo { padding: 24px
 .icones .cor { border-radius: 50%; border-color: transparent; } .icones .auto { width: auto; padding: 0 14px; border-radius: 23px; border-color: var(--linha); }
 .icones input:checked + .cor:not(.auto) { border: 3px solid var(--fundo, #fff); outline: 3px solid var(--quadro); }
 .icones label:has(.auto) input { width: 100% !important; }
+.dica-tipo { display: block; margin-top: 6px; } .campo2[hidden] { display: none !important; }

@@ -74,5 +74,7 @@
     return r;
   }
   function fundoAviso(n) { return 'linear-gradient(135deg, ' + CORES_AVISO[n].join(', ') + ')'; }
-  window.Comum = { coresAvisos: coresAvisos, fundoAviso: fundoAviso, CORES_AVISO: Object.keys(CORES_AVISO), h: h, icone: icone, link: link, guardar: guardar, ler: ler, limpar: limpar, FIGURAS: Object.keys(FIGURAS), figura: figura, cor: cor };
+  /** Comunicado mostra só o texto (a data de fim serve para sair do site); inscrição mostra prazo e relógio. */
+  function comunicado(a) { return a.tipo ? a.tipo === 'comunicado' : !(a.fim && a.link); }
+  window.Comum = { comunicado: comunicado, coresAvisos: coresAvisos, fundoAviso: fundoAviso, CORES_AVISO: Object.keys(CORES_AVISO), h: h, icone: icone, link: link, guardar: guardar, ler: ler, limpar: limpar, FIGURAS: Object.keys(FIGURAS), figura: figura, cor: cor };
 })();
