@@ -57,10 +57,12 @@
   function prazos() {
     var l = N.avisosVisiveis(C.avisos, Date.now(), publico), cores = K.coresAvisos(C.avisos);
     return h('section', { id: 'prazos', class: 'prazos', 'aria-label': 'Prazos do campus', hidden: !l.length }, l.map(function (a) {
-      var s = N.situacao(a, Date.now()), antes = s.estado === 'antes', alvo = antes ? N.momento(a.inicio) : N.momento(a.fim, true);
+      var s = N.situacao(a, Date.now()), antes = s.estado === 'antes', alvo = antes ? N.momento(a.inicio) : N.momento(a.fim, true), url = N.linkSeguro(a.link);
+      // "Aberto" só para o que tem algo a fazer (link) e prazo; comunicado mostra só o texto, ou "Até tal dia"
+      var quando = antes ? (url ? 'Abre em ' : 'Começa em ') + data(a.inicio) + (a.fim ? ' e vai até ' + data(a.fim) : '') : a.fim ? (url ? 'Aberto até ' : 'Até ') + data(a.fim) : '';
       return h('article', { class: 'prazo', style: 'background:' + K.fundoAviso(cores[a.id]) }, h('h2', { text: a.titulo }),
-        h('p', null, h('strong', { text: antes ? 'Abre em ' + data(a.inicio) + (a.fim ? ' e vai até ' + data(a.fim) : '') : a.fim ? 'Aberto até ' + data(a.fim) : 'Aberto' }), a.texto ? h('span', { class: 'mais', text: ' ' + a.texto }) : ''),
-        h('div', { class: 'pe' }, alvo ? relogio(alvo) : null, N.linkSeguro(a.link) ? link(a.link, { class: 'claro', text: a.acao || 'Abrir' }) : null));
+        h('p', null, quando ? h('strong', { text: quando }) : null, a.texto ? h('span', { class: url && quando ? 'mais' : null, text: ' ' + a.texto }) : null),
+        alvo || url ? h('div', { class: 'pe' }, alvo ? relogio(alvo) : null, url ? link(a.link, { class: 'claro', text: a.acao || 'Abrir' }) : null) : null);
     }));
   }
 
