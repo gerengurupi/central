@@ -1,5 +1,5 @@
 {
- "conferido": "2026-12-28T02:16Z",
+ "conferido": "2026-12-29T04:29Z",
  "fonte": "https://portal.ifto.edu.br/gurupi/campus-gurupi/seletivos",
  "editais": [
   {
@@ -120,8 +120,8 @@
    "lido": true,
    "pdf": "https://portal.ifto.edu.br/gurupi/campus-gurupi/seletivos/edital-n-o-44-2026-edital-de-prorrogacao-do-processo-seletivo-para-contratacao-de-estagiarios-campus-gurupi-do-ifto/prorrogacao-da-validade-edital-44-2026.pdf",
    "curto": "Seleção de estagiários de 2025: validade",
-   "resumo": "Prorroga por um ano a validade da seleção de estagiários de 2025. Não abre novas inscrições.",
-   "fim": true
+   "fim": true,
+   "resumo": "Prorroga por um ano a validade da seleção de estagiários de 2025. Não abre novas inscrições."
   },
   {
    "id": "edital-n-o-70-2026-processo-seletivo-para-os-cursos-do-ensino-medio-integrado-2027-do-instituto-federal-de-educacao-cien",
@@ -186,8 +186,8 @@
    "lido": true,
    "pdf": "https://portal.ifto.edu.br/gurupi/campus-gurupi/seletivos/edital-n-o-70-2026-processo-seletivo-para-os-cursos-do-ensino-medio-integrado-2027-do-instituto-federal-de-educacao-ciencia-e-tecnologia-do-tocantins-ps-integrado/sei_3434424_etapas_do_edital.pdf",
    "curto": "Ensino Médio Integrado 2027",
-   "resumo": "Seleção de novos alunos. As chamadas para matrícula saem aqui: confira sempre a mais recente.",
-   "continua": "2027-02-28"
+   "continua": "2027-02-28",
+   "resumo": "Seleção de novos alunos. As chamadas para matrícula saem aqui: confira sempre a mais recente."
   },
   {
    "id": "edital-n-o-43-2026-regulamento-para-o-procedimento-de-inscricoes-para-defesa-de-trabalho-de-conclusao-do-curso-de-gradua",
@@ -387,8 +387,8 @@
    "lido": true,
    "pdf": "https://portal.ifto.edu.br/gurupi/campus-gurupi/seletivos/edital-n-o-40-2026-edital-de-regulamento-da-feira-cientifica-e-tecnologica-de-gurupi-feciteg-2026/edital-40-2026.pdf",
    "curto": "FECITEG 2026, a feira de ciências",
-   "resumo": "Regras da feira, com trabalhos feitos por estudantes do nível médio do campus.",
-   "fim": true
+   "fim": true,
+   "resumo": "Regras da feira, com trabalhos feitos por estudantes do nível médio do campus."
   },
   {
    "id": "edital-n-o-38-2026-regulamento-geral-da-seletiva-para-13o-festival-de-talentos-estudantis-do-ifto-ifestival-2026-campus-",
@@ -423,8 +423,8 @@
    "lido": true,
    "pdf": "https://portal.ifto.edu.br/gurupi/campus-gurupi/seletivos/edital-n-o-38-2026-regulamento-geral-da-seletiva-para-13o-festival-de-talentos-estudantis-do-ifto-ifestival-2026-campus-gurupi/edital-38-2026.pdf",
    "curto": "IFestival 2026",
-   "resumo": "Seleção de apresentações artísticas de estudantes para o festival, marcado para 3 a 6/11/2026 em Araguatins.",
-   "fim": true
+   "fim": true,
+   "resumo": "Seleção de apresentações artísticas de estudantes para o festival, marcado para 3 a 6/11/2026 em Araguatins."
   },
   {
    "id": "edital-n-o-37-2026-edital-de-selecao-de-monitor-remunerado-para-atuar-em-atividades-de-ensino-presencial",
