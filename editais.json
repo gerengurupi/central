@@ -1,7 +1,25 @@
 {
- "conferido": "2026-12-29T18:01Z",
+ "conferido": "2026-12-30T02:41Z",
  "fonte": "https://portal.ifto.edu.br/gurupi/campus-gurupi/seletivos",
  "editais": [
+  {
+   "id": "edital-n-o-49-2026-processo-de-selecao-para-preenchimento-de-vagas-disponiveis-em-disciplina-isolada-de-mecanica-dos-sol",
+   "link": "https://portal.ifto.edu.br/gurupi/campus-gurupi/seletivos/edital-n-o-49-2026-processo-de-selecao-para-preenchimento-de-vagas-disponiveis-em-disciplina-isolada-de-mecanica-dos-solos-i-do-curso-superior-de-bacharelado-em-engenharia-civil-do-campus-gurupi-do-ifto",
+   "publicado": "2026-12-29",
+   "numero": "49/2026",
+   "titulo": "Processo de Seleção para preenchimento de vagas disponíveis em Disciplina Isolada de Mecânica dos Solos I do curso superior de Bacharelado em Engenharia Civil",
+   "docs": [
+    {
+     "nome": "Edital nº 49/2026/GUR/REI/IFTO de 29 de dezembro de 2026",
+     "link": "https://portal.ifto.edu.br/gurupi/campus-gurupi/seletivos/edital-n-o-49-2026-processo-de-selecao-para-preenchimento-de-vagas-disponiveis-em-disciplina-isolada-de-mecanica-dos-solos-i-do-curso-superior-de-bacharelado-em-engenharia-civil-do-campus-gurupi-do-ifto/edital_gabinete_49.pdf",
+     "data": "2026-12-29T15:24"
+    }
+   ],
+   "objeto": "Edital de Processo de Seleção para preenchimento de vagas disponíveis em Disciplina Isolada de Mecânica dos Solos I do curso superior de Bacharelado em Engenharia Civil do Campus Gurupi do IFTO, segundo as disposições da…",
+   "periodo": "11/01/2027 a 29/01/2027",
+   "lido": true,
+   "pdf": "https://portal.ifto.edu.br/gurupi/campus-gurupi/seletivos/edital-n-o-49-2026-processo-de-selecao-para-preenchimento-de-vagas-disponiveis-em-disciplina-isolada-de-mecanica-dos-solos-i-do-curso-superior-de-bacharelado-em-engenharia-civil-do-campus-gurupi-do-ifto/edital_gabinete_49.pdf"
+  },
   {
    "id": "edital-n-o-48-2026-regulamento-para-a-formalizacao-e-para-as-inscricoes-de-defesa-de-trabalho-de-conclusao-dos-cursos-de",
    "link": "https://portal.ifto.edu.br/gurupi/campus-gurupi/seletivos/edital-n-o-48-2026-regulamento-para-a-formalizacao-e-para-as-inscricoes-de-defesa-de-trabalho-de-conclusao-dos-cursos-de-graduacao-do-campus-gurupi-do-ifto-para-o-semestre-2027-1",
@@ -131,6 +149,11 @@
    "titulo": "Processo Seletivo para os Cursos do Ensino Médio integrado 2027-PS Integrado",
    "docs": [
     {
+     "nome": "5º Chamada - Lista Remanescente",
+     "link": "https://portal.ifto.edu.br/gurupi/campus-gurupi/seletivos/edital-n-o-70-2026-processo-seletivo-para-os-cursos-do-ensino-medio-integrado-2027-do-instituto-federal-de-educacao-ciencia-e-tecnologia-do-tocantins-ps-integrado/sei_3439868_etapas_do_edital.pdf",
+     "data": "2026-12-29T15:26"
+    },
+    {
      "nome": "4º Chamada - Lista Remanescente",
      "link": "https://portal.ifto.edu.br/gurupi/campus-gurupi/seletivos/edital-n-o-70-2026-processo-seletivo-para-os-cursos-do-ensino-medio-integrado-2027-do-instituto-federal-de-educacao-ciencia-e-tecnologia-do-tocantins-ps-integrado/sei_3436989_etapas_do_edital.pdf",
      "data": "2026-12-23T17:38"
@@ -141,8 +164,8 @@
      "data": "2026-12-23T09:54"
     },
     {
-     "nome": "Lista remanescente - retificação",
-     "link": "https://portal.ifto.edu.br/gurupi/campus-gurupi/seletivos/edital-n-o-70-2026-processo-seletivo-para-os-cursos-do-ensino-medio-integrado-2027-do-instituto-federal-de-educacao-ciencia-e-tecnologia-do-tocantins-ps-integrado/sei_3434389_etapas_do_edital.pdf",
+     "nome": "2ª Chamada - Lista Remanescente",
+     "link": "https://portal.ifto.edu.br/gurupi/campus-gurupi/seletivos/edital-n-o-70-2026-processo-seletivo-para-os-cursos-do-ensino-medio-integrado-2027-do-instituto-federal-de-educacao-ciencia-e-tecnologia-do-tocantins-ps-integrado/sei_3434424_etapas_do_edital.pdf",
      "data": "2026-12-21T00:00"
     },
     {
@@ -151,8 +174,8 @@
      "data": "2026-12-21T00:00"
     },
     {
-     "nome": "2ª Chamada - Lista Remanescente",
-     "link": "https://portal.ifto.edu.br/gurupi/campus-gurupi/seletivos/edital-n-o-70-2026-processo-seletivo-para-os-cursos-do-ensino-medio-integrado-2027-do-instituto-federal-de-educacao-ciencia-e-tecnologia-do-tocantins-ps-integrado/sei_3434424_etapas_do_edital.pdf",
+     "nome": "Lista remanescente - retificação",
+     "link": "https://portal.ifto.edu.br/gurupi/campus-gurupi/seletivos/edital-n-o-70-2026-processo-seletivo-para-os-cursos-do-ensino-medio-integrado-2027-do-instituto-federal-de-educacao-ciencia-e-tecnologia-do-tocantins-ps-integrado/sei_3434389_etapas_do_edital.pdf",
      "data": "2026-12-21T00:00"
     },
     {
@@ -181,10 +204,10 @@
      "data": "2026-11-30T20:36"
     }
    ],
-   "objeto": "2ª Chamada da Lista Remanescente do Processo Seletivo Unificado 2027/1 para cursos Técnicos ofertados pelo Campus Gurupi do Instituto Federal do Tocantins para ingresso no 1º semestre de 2027",
+   "objeto": "",
    "periodo": "",
    "lido": true,
-   "pdf": "https://portal.ifto.edu.br/gurupi/campus-gurupi/seletivos/edital-n-o-70-2026-processo-seletivo-para-os-cursos-do-ensino-medio-integrado-2027-do-instituto-federal-de-educacao-ciencia-e-tecnologia-do-tocantins-ps-integrado/sei_3434424_etapas_do_edital.pdf",
+   "pdf": "https://portal.ifto.edu.br/gurupi/campus-gurupi/seletivos/edital-n-o-70-2026-processo-seletivo-para-os-cursos-do-ensino-medio-integrado-2027-do-instituto-federal-de-educacao-ciencia-e-tecnologia-do-tocantins-ps-integrado/sei_3434389_etapas_do_edital.pdf",
    "curto": "Ensino Médio Integrado 2027",
    "resumo": "Seleção de novos alunos. As chamadas para matrícula saem aqui: confira sempre a mais recente.",
    "continua": "2027-02-28"
@@ -579,6 +602,7 @@
    "lido": true,
    "pdf": "https://portal.ifto.edu.br/gurupi/campus-gurupi/seletivos/edital-n-o-36-2026-edital-de-selecao-de-propostas-para-concessao-de-auxilio-financeiro-destinado-a-eventos-de-extensao-2013-2026-2/edital-36-2026-selecao-de-propostas-para-concessao-de-auxilio-financeiro-destinado-a-eventos-de-extensao-2013-2026-2.pdf",
    "curto": "Auxílio para eventos de extensão 2026/2",
+   "fora": true,
    "resumo": "Seleção de propostas de eventos de extensão que vão receber auxílio financeiro."
   }
  ]
